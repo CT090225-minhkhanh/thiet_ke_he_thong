@@ -1,0 +1,37 @@
+@startuml uc-01-tai-khoan-quan-tri
+!include ../_chung/style.iuml
+title Biểu đồ ca sử dụng chi tiết: Tài khoản và quản trị
+left to right direction
+
+actor "Khách" as Khach
+actor "Người dùng" as NguoiDung
+actor "Ứng viên" as UngVien
+actor "Nhà tuyển dụng" as NTD
+actor "Cán bộ hỗ trợ\nviệc làm" as CanBo
+actor "Quản trị viên" as QTV
+actor "Dịch vụ Email" as Email <<hệ thống>>
+
+UngVien -up-|> NguoiDung
+NTD -up-|> NguoiDung
+CanBo -up-|> NguoiDung
+QTV -up-|> NguoiDung
+
+rectangle "Hệ thống Tìm việc làm" {
+  usecase "UC01 Đăng ký tài khoản" as UC01
+  usecase "UC01.1 Xác thực email" as UC011
+  usecase "UC02 Đăng nhập" as UC02
+  usecase "UC15 Quản lý tài khoản\nngười dùng" as UC15
+}
+
+Khach --> UC01
+UC01 ..> UC011 : <<include>>
+UC011 --> Email
+NguoiDung --> UC02
+QTV --> UC15
+
+note right of UC01
+  Khách chọn loại tài khoản:
+  Ứng viên hoặc Nhà tuyển dụng.
+  Tài khoản Cán bộ do Quản trị viên tạo (UC15).
+end note
+@enduml

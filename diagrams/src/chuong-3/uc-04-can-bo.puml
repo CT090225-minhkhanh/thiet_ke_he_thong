@@ -1,0 +1,21 @@
+@startuml uc-04-can-bo
+!include ../_chung/style.iuml
+title Biểu đồ ca sử dụng chi tiết: Cán bộ hỗ trợ việc làm
+left to right direction
+
+actor "Cán bộ hỗ trợ\nviệc làm" as CanBo
+actor "Dịch vụ Email" as Email <<hệ thống>>
+
+rectangle "Hệ thống Tìm việc làm" {
+  usecase "UC11 Duyệt doanh nghiệp\nvà tin tuyển dụng" as UC11
+  usecase "UC13 Quản lý tri thức chatbot" as UC13
+  usecase "UC14 Xem thống kê tuyển dụng" as UC14
+  usecase "UC16 Gửi thông báo" as UC16
+}
+
+CanBo --> UC11
+CanBo --> UC13
+CanBo --> UC14
+UC11 ..> UC16 : <<include>>
+UC16 --> Email
+@enduml

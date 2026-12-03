@@ -1,0 +1,69 @@
+@startuml uc-00-tong-quat
+!include ../_chung/style.iuml
+title Biểu đồ ca sử dụng tổng quát\nHệ thống Tìm việc làm, đăng ký hồ sơ ứng tuyển có tích hợp chatbot AI
+left to right direction
+
+actor "Khách" as Khach
+actor "Người dùng" as NguoiDung
+actor "Ứng viên" as UngVien
+actor "Nhà tuyển dụng" as NTD
+actor "Cán bộ hỗ trợ\nviệc làm" as CanBo
+actor "Quản trị viên" as QTV
+actor "Dịch vụ AI" as AI <<hệ thống>>
+actor "Dịch vụ Email" as Email <<hệ thống>>
+
+UngVien -up-|> NguoiDung
+NTD -up-|> NguoiDung
+CanBo -up-|> NguoiDung
+QTV -up-|> NguoiDung
+
+rectangle "Hệ thống Tìm việc làm" {
+  usecase "UC01 Đăng ký tài khoản" as UC01
+  usecase "UC02 Đăng nhập" as UC02
+  usecase "UC04 Tìm kiếm việc làm" as UC04
+  usecase "UC05 Xem chi tiết\ntin tuyển dụng" as UC05
+  usecase "UC12 Hỏi đáp với chatbot" as UC12
+  usecase "UC03 Quản lý hồ sơ ứng viên" as UC03
+  usecase "UC06 Ứng tuyển" as UC06
+  usecase "UC07 Theo dõi đơn ứng tuyển" as UC07
+  usecase "UC08 Quản lý hồ sơ công ty" as UC08
+  usecase "UC09 Quản lý tin tuyển dụng" as UC09
+  usecase "UC10 Xử lý hồ sơ ứng viên" as UC10
+  usecase "UC11 Duyệt doanh nghiệp\nvà tin tuyển dụng" as UC11
+  usecase "UC13 Quản lý tri thức chatbot" as UC13
+  usecase "UC14 Xem thống kê tuyển dụng" as UC14
+  usecase "UC15 Quản lý tài khoản\nngười dùng" as UC15
+}
+
+Khach --> UC01
+Khach --> UC04
+Khach --> UC05
+Khach --> UC12
+NguoiDung --> UC02
+
+UngVien --> UC03
+UngVien --> UC04
+UngVien --> UC05
+UngVien --> UC06
+UngVien --> UC07
+UngVien --> UC12
+
+NTD --> UC08
+NTD --> UC09
+NTD --> UC10
+
+CanBo --> UC11
+CanBo --> UC13
+CanBo --> UC14
+
+QTV --> UC15
+
+UC12 --> AI
+UC01 --> Email
+
+note bottom of UC02
+  Đăng nhập là điều kiện trước của mọi UC
+  do Người dùng (và các tác nhân con) thực hiện,
+  nên không vẽ <<include>> tới UC02.
+end note
+@enduml
