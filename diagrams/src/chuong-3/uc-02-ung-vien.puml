@@ -1,0 +1,46 @@
+@startuml uc-02-ung-vien
+!include ../_chung/style.iuml
+title Biểu đồ ca sử dụng chi tiết: Ứng viên tìm việc và ứng tuyển
+left to right direction
+
+actor "Khách" as Khach
+actor "Ứng viên" as UngVien
+actor "Dịch vụ Email" as Email <<hệ thống>>
+
+rectangle "Hệ thống Tìm việc làm" {
+  usecase "UC03 Quản lý hồ sơ ứng viên" as UC03
+  usecase "UC03.1 Tạo CV từ mẫu" as UC031
+  usecase "UC03.2 Tải CV lên" as UC032
+  usecase "UC04 Tìm kiếm việc làm" as UC04
+  usecase "UC04.1 Lọc nâng cao" as UC041
+  usecase "UC04.2 Lưu tin" as UC042
+  usecase "UC05 Xem chi tiết\ntin tuyển dụng" as UC05
+  usecase "UC06 Ứng tuyển" as UC06
+  usecase "UC06.1 Chọn CV" as UC061
+  usecase "UC07 Theo dõi đơn ứng tuyển" as UC07
+  usecase "UC07.1 Rút đơn" as UC071
+  usecase "UC16 Gửi thông báo" as UC16
+}
+
+Khach --> UC04
+Khach --> UC05
+UngVien --> UC03
+UngVien --> UC04
+UngVien --> UC05
+UngVien --> UC06
+UngVien --> UC07
+
+UC031 .up.> UC03 : <<extend>>
+UC032 .up.> UC03 : <<extend>>
+UC041 .up.> UC04 : <<extend>>
+UC042 .up.> UC04 : <<extend>>
+UC042 .up.> UC05 : <<extend>>
+UC06 ..> UC061 : <<include>>
+UC06 ..> UC16 : <<include>>
+UC071 .up.> UC07 : <<extend>>
+UC071 ..> UC16 : <<include>>
+UC16 --> Email
+
+note "UC04.2 Lưu tin chỉ dành cho Ứng viên\n(đã đăng nhập); Khách bấm Lưu tin\nsẽ được chuyển tới UC02 Đăng nhập." as N1
+N1 .. UC042
+@enduml

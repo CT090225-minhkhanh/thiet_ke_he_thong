@@ -1,0 +1,29 @@
+@startuml uc-03-nha-tuyen-dung
+!include ../_chung/style.iuml
+title Biểu đồ ca sử dụng chi tiết: Nhà tuyển dụng
+left to right direction
+
+actor "Nhà tuyển dụng" as NTD
+actor "Dịch vụ Email" as Email <<hệ thống>>
+
+rectangle "Hệ thống Tìm việc làm" {
+  usecase "UC08 Quản lý hồ sơ công ty" as UC08
+  usecase "UC09 Quản lý tin tuyển dụng" as UC09
+  usecase "UC10 Xử lý hồ sơ ứng viên" as UC10
+  usecase "UC10.1 Hẹn phỏng vấn" as UC101
+  usecase "UC16 Gửi thông báo" as UC16
+}
+
+NTD --> UC08
+NTD --> UC09
+NTD --> UC10
+UC101 .up.> UC10 : <<extend>>\n(khi chuyển đơn sang\nMời phỏng vấn)
+UC10 ..> UC16 : <<include>>
+UC16 --> Email
+
+note right of UC09
+  Gồm: tạo tin (Nháp), sửa, gửi duyệt,
+  đóng tin, sao chép tin, xem danh sách tin.
+  Chỉ gửi duyệt được khi công ty Đã duyệt (BR8).
+end note
+@enduml

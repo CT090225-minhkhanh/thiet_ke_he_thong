@@ -1,0 +1,29 @@
+@startuml uc-05-chatbot
+!include ../_chung/style.iuml
+title Biểu đồ ca sử dụng chi tiết: Chatbot AI
+left to right direction
+
+actor "Khách" as Khach
+actor "Ứng viên" as UngVien
+actor "Cán bộ hỗ trợ\nviệc làm" as CanBo
+actor "Dịch vụ AI" as AI <<hệ thống>>
+
+rectangle "Hệ thống Tìm việc làm" {
+  usecase "UC12 Hỏi đáp với chatbot" as UC12
+  usecase "UC12.1 Gợi ý bộ lọc tìm việc" as UC121
+  usecase "UC13 Quản lý tri thức chatbot" as UC13
+}
+
+Khach --> UC12
+UngVien --> UC12
+UC12 --> AI
+UC121 .up.> UC12 : <<extend>>\n(khi câu hỏi là\nnhu cầu tìm việc)
+CanBo --> UC13
+
+note bottom of UC121
+  Người dùng bấm "Xem kết quả" trên gợi ý
+  thì hệ thống mở UC04 với bộ lọc đã điền sẵn.
+end note
+note "Chatbot là thành phần bên trong hệ thống,\nkhông phải tác nhân. Chatbot chỉ trả lời\ndựa trên tri thức do Cán bộ quản lý (UC13)." as N1
+N1 .. UC12
+@enduml

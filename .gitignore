@@ -1,0 +1,19 @@
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.docx
+
+# Tệp tạm của PlantUML
+*.puml.bak
+
+# Code (dùng sau)
+node_modules/
+.env
+.env.*
+__pycache__/
+*.pyc
+target/
+dist/
+build/

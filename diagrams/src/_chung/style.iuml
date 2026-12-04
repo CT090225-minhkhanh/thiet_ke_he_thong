@@ -1,0 +1,17 @@
+' Kiểu chung cho mọi biểu đồ của đồ án (Đề 28)
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam monochrome false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam UsecaseBorderColor #2F5597
+skinparam UsecaseBackgroundColor #EAF1FB
+skinparam UsecaseBackgroundColor<<phu>> #F7F7F7
+skinparam UsecaseBorderColor<<phu>> #7F7F7F
+skinparam RectangleBorderColor #2F5597
+skinparam RectangleFontStyle bold
+skinparam NoteBackgroundColor #FFF8DC
+skinparam NoteBorderColor #B8A04A
