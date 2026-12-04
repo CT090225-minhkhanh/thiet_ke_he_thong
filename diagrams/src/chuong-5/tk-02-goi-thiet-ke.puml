@@ -1,0 +1,38 @@
+@startuml tk-02-goi-thiet-ke
+!include ../_chung/style.iuml
+title Gói thiết kế và quan hệ phụ thuộc
+skinparam packageStyle folder
+package presentation {
+  package "web (React)" as web
+}
+package application {
+  package "controller (REST API)" as controller
+  package "service" as service
+}
+package domain {
+  package "entity" as entity
+  package "repository (interface)" as repoi
+}
+package infrastructure {
+  package "persistence (Prisma)" as persistence
+  package "storage (tệp CV)" as storage
+  package "ai (AI adapter)" as ai
+  package "mail (Email adapter)" as mail
+  package "security (JWT, bcrypt)" as sec
+}
+web ..> controller : HTTPS/JSON
+controller ..> service
+controller ..> sec
+service ..> entity
+service ..> repoi
+persistence ..|> repoi : hiện thực hoá
+persistence ..> entity
+service ..> storage : qua interface IKhoTep
+service ..> ai : qua interface ICongAI
+service ..> mail : qua interface ICongEmail
+note bottom of domain
+  domain không phụ thuộc gói nào khác.
+  infrastructure hiện thực hoá interface của domain/service
+  (đảo ngược phụ thuộc) nên không có vòng.
+end note
+@enduml

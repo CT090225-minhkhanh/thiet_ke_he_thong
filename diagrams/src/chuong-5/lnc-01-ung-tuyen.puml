@@ -1,0 +1,75 @@
+@startuml lnc-01-ung-tuyen
+!include ../_chung/style.iuml
+title Biểu đồ lớp ngữ cảnh: hệ thống con Ứng tuyển
+skinparam classAttributeIconSize 0
+hide circle
+interface IUngTuyen <<interface>> {
+  + nopDon(ungVienId: number, dto: NopDonDto): DonUngTuyen
+  + rutDon(ungVienId: number, donId: number): DonUngTuyen
+  + layDonCuaUngVien(ungVienId: number, loc: LocDon): DonUngTuyen[]
+  + layDonTheoTin(ntdId: number, tinId: number, loc: LocDon): DonUngTuyen[]
+  + capNhatTrangThai(ntdId: number, donId: number, dto: CapNhatTrangThaiDto): DonUngTuyen
+}
+package "Ứng tuyển" <<subsystem>> {
+  class UngTuyenService {
+    - donRepo: DonUngTuyenRepository
+    - cvRepo: CVRepository
+    + nopDon(...)
+    + rutDon(...)
+  }
+  class XuLyHoSoService {
+    - donRepo: DonUngTuyenRepository
+    - mayTrangThai: MayTrangThaiDon
+    + capNhatTrangThai(...)
+    + layDonTheoTin(...)
+  }
+  class MayTrangThaiDon {
+    - chuyenDoi: Map<TrangThaiDon, TrangThaiDon[]>
+    + hopLe(tu: TrangThaiDon, den: TrangThaiDon): boolean
+    + tiepTheo(tu: TrangThaiDon): TrangThaiDon[]
+  }
+  class DonUngTuyenRepository {
+    + timDonHieuLuc(ungVienId: number, tinId: number): DonUngTuyen
+    + taoDonKemLichSu(don, lichSu): DonUngTuyen
+    + capNhatTrangThai(...): DonUngTuyen
+  }
+  class DonUngTuyen {
+    - id: number
+    - trangThai: TrangThaiDon
+    - thuGioiThieu: string
+    - dongYChiaSeLuc: Date
+    - thoiDiemNop: Date
+    - lanNop: number
+    - phienBan: number
+  }
+  enum TrangThaiDon {
+    DA_NOP
+    DANG_XEM_XET
+    MOI_PHONG_VAN
+    DAT
+    KHONG_DAT
+    DA_RUT
+  }
+}
+class UngTuyenController
+class XuLyHoSoController
+class ThongKeService
+interface ITinTuyenDung <<interface>>
+interface IThongBao <<interface>>
+interface IHoSoUngVien <<interface>>
+
+UngTuyenService ..|> IUngTuyen
+XuLyHoSoService ..|> IUngTuyen
+UngTuyenController ..> IUngTuyen
+XuLyHoSoController ..> IUngTuyen
+ThongKeService ..> IUngTuyen
+UngTuyenService ..> ITinTuyenDung
+UngTuyenService ..> IHoSoUngVien
+UngTuyenService ..> IThongBao
+XuLyHoSoService ..> IThongBao
+UngTuyenService --> DonUngTuyenRepository
+XuLyHoSoService --> DonUngTuyenRepository
+XuLyHoSoService --> MayTrangThaiDon
+DonUngTuyenRepository ..> DonUngTuyen
+DonUngTuyen --> TrangThaiDon
+@enduml

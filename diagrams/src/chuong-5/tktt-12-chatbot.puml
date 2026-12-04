@@ -1,0 +1,43 @@
+@startuml tktt-12-chatbot
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha thiết kế: UC12 Hỏi đáp với chatbot
+autonumber
+actor "Người dùng" as ND
+participant ":KhungChat\n(React)" as FE
+participant ":ChatbotController" as C
+participant ":ChatbotService" as S
+participant ":BoLocDuLieuCaNhan" as PII
+participant ":TriThucRepository" as TR
+participant ":TinNhanRepository" as MR
+participant ":ICongAI" as AI
+participant ":ITinTuyenDung" as ITIN
+
+ND -> FE : gửi câu hỏi
+FE -> C : POST /api/chat/{phienId}/tin-nhan {noiDung}
+C -> S : hoi(phienId: string, cauHoi: string): TraLoiDto
+S -> MR : luu(phienId, NGUOI_DUNG, cauHoi): TinNhan
+S -> PII : loc(cauHoi: string): string
+S -> TR : timLienQuan(cauHoiDaLoc: string, gioiHan = 3): TriThuc[]
+alt không có tri thức
+  S -> MR : luu(phienId, CHATBOT, TRA_LOI_MAC_DINH,\nchuaTraLoiDuoc = true): TinNhan
+  S --> C : TraLoiDto (mặc định)
+else
+  S -> S : ghepLoiNhac(triThuc[], cauHoiDaLoc, lichSu5Luot): string
+  S -> AI : sinhTraLoi(loiNhac: string, timeoutMs = 8000): KetQuaAI
+  alt hết thời gian / lỗi
+    AI --> S : throw AITimeoutError
+    S --> C : TraLoiDto (bận, choGuiLai = true)
+  else
+    AI --> S : KetQuaAI {vanBan, boLoc?}
+    S -> S : kiemTraTraLoi(vanBan): boolean
+    opt có boLoc (UC12.1)
+      S -> S : doiChieuDanhMuc(boLoc): BoLocTimViec
+      S -> ITIN : demTin(boLoc: BoLocTimViec): number
+    end
+    S -> MR : luu(phienId, CHATBOT, vanBan, nguonIds, boLoc): TinNhan
+    S --> C : TraLoiDto {vanBan, nguon[], goiY?}
+  end
+end
+C --> FE : 200 OK
+FE --> ND : hiển thị kèm "Trả lời tự động"
+@enduml

@@ -1,0 +1,30 @@
+@startsalt gd-06-chatbot
+{
+{+
+  { <b>Trợ lý việc làm</b> | . | [—] | [x] }
+  { <i>Trả lời tự động, có thể chưa chính xác</i> }
+  ..
+  { Xin chào! Mình hỗ trợ tìm việc, viết CV, phỏng vấn. }
+  { [Cách viết CV?] | [Tìm thực tập IT] }
+  { . | . | Tìm thực tập Java ở Hà Nội }
+  { Đây là gợi ý bộ lọc cho bạn: }
+  {+
+    { CNTT [x] | Java [x] | Hà Nội [x] | Thực tập [x] }
+    { 12 tin phù hợp | [Xem kết quả] }
+  }
+  { Nguồn: "Hướng dẫn tìm việc" | [👍] | [👎] }
+  { "Nhập câu hỏi...                    " | [Gửi] }
+}
+.
+{+
+  { <b>Không biết câu trả lời</b> }
+  { Mình chưa có thông tin về câu hỏi này. }
+  { Bạn có thể liên hệ phòng Công tác sinh viên }
+  { (email, số điện thoại của phòng). }
+  ..
+  { <b>Lỗi kết nối</b> }
+  { Chatbot đang bận, vui lòng thử lại. }
+  { [Gửi lại] }
+}
+}
+@endsalt

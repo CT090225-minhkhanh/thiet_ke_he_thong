@@ -1,0 +1,35 @@
+@startuml tktt-09-quan-ly-tin
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha thiết kế: UC09 Gửi duyệt tin tuyển dụng
+autonumber
+actor "Nhà tuyển dụng" as NTD
+participant ":FormTinTuyenDung\n(React)" as FE
+participant ":TinTuyenDungController" as C
+participant ":JwtGuard" as G
+participant ":TinTuyenDungService" as S
+participant ":NhaTuyenDungRepository" as NR
+participant ":TinTuyenDungRepository" as TR
+
+NTD -> FE : bấm "Gửi duyệt"
+FE -> C : POST /api/tin-tuyen-dung\n{...noiDung, hanhDong: GUI_DUYET}
+C -> G : canActivate(req): boolean
+G --> C : true (vai_tro = NHA_TUYEN_DUNG)
+C -> C : validate(dto: TaoTinDto)  // class-validator
+alt dto sai
+  C --> FE : 400 Bad Request + lỗi từng trường
+else
+  C -> S : taoTin(ntdId: number, dto: TaoTinDto): TinTuyenDung
+  S -> S : kiemTraHanNopVaLuong(dto)  // BR10
+  S -> NR : layKemCongTy(ntdId): NhaTuyenDung
+  alt công ty hoặc NTD chưa duyệt (BR8)
+    S -> TR : tao(tin với trangThai = NHAP): TinTuyenDung
+    S --> C : tin (kèm canhBao: CONG_TY_CHUA_DUYET)
+  else
+    S -> TR : tao(tin với trangThai = CHO_DUYET): TinTuyenDung
+    S -> TR : ghiLichSuTin(tinId, null, CHO_DUYET, ntdId): void
+    S --> C : tin
+  end
+  C --> FE : 201 Created {tinId, trangThai}
+end
+FE --> NTD : thông báo kết quả
+@enduml

@@ -1,0 +1,58 @@
+@startuml tk-01-he-thong-con
+!include ../_chung/style.iuml
+title Hệ thống con và giao diện
+skinparam componentStyle uml2
+package "Tài khoản & phân quyền" <<subsystem>> {
+  component TaiKhoanSubsystem
+}
+interface IXacThuc
+interface IQuanLyTaiKhoan
+TaiKhoanSubsystem -up- IXacThuc
+TaiKhoanSubsystem -up- IQuanLyTaiKhoan
+
+package "Hồ sơ ứng viên" <<subsystem>> {
+  component HoSoSubsystem
+}
+interface IHoSoUngVien
+HoSoSubsystem -up- IHoSoUngVien
+
+package "Tuyển dụng" <<subsystem>> {
+  component TuyenDungSubsystem
+}
+interface ITinTuyenDung
+interface IDuyet
+TuyenDungSubsystem -up- ITinTuyenDung
+TuyenDungSubsystem -up- IDuyet
+
+package "Ứng tuyển" <<subsystem>> {
+  component UngTuyenSubsystem
+}
+interface IUngTuyen
+UngTuyenSubsystem -up- IUngTuyen
+
+package "Chatbot" <<subsystem>> {
+  component ChatbotSubsystem
+}
+interface IChatbot
+ChatbotSubsystem -up- IChatbot
+
+package "Thông báo" <<subsystem>> {
+  component ThongBaoSubsystem
+}
+interface IThongBao
+ThongBaoSubsystem -up- IThongBao
+
+package "Thống kê & quản trị" <<subsystem>> {
+  component ThongKeSubsystem
+}
+interface IThongKe
+ThongKeSubsystem -up- IThongKe
+
+UngTuyenSubsystem ..> ITinTuyenDung : dùng
+UngTuyenSubsystem ..> IHoSoUngVien : dùng
+UngTuyenSubsystem ..> IThongBao : dùng
+TuyenDungSubsystem ..> IThongBao : dùng
+ChatbotSubsystem ..> ITinTuyenDung : dùng (đếm tin)
+ThongKeSubsystem ..> IUngTuyen : dùng
+ThongKeSubsystem ..> ITinTuyenDung : dùng
+@enduml

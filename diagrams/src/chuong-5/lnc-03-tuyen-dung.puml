@@ -1,0 +1,68 @@
+@startuml lnc-03-tuyen-dung
+!include ../_chung/style.iuml
+title Biểu đồ lớp ngữ cảnh: hệ thống con Tuyển dụng
+skinparam classAttributeIconSize 0
+hide circle
+interface ITinTuyenDung <<interface>> {
+  + timKiem(boLoc: BoLocTimViec, trang: number): TrangKetQua<TinTuyenDung>
+  + layChiTiet(tinId: number): TinTuyenDung
+  + kiemTraNhanDon(tinId: number): boolean
+  + demTin(boLoc: BoLocTimViec): number
+  + taoTin(ntdId: number, dto: TaoTinDto): TinTuyenDung
+  + capNhatTin(ntdId: number, tinId: number, dto: SuaTinDto): TinTuyenDung
+  + dongTin(ntdId: number, tinId: number): TinTuyenDung
+}
+interface IDuyet <<interface>> {
+  + layHangCho(loai: LoaiDuyet): MucDuyet[]
+  + duyet(canBoId: number, muc: MucDuyet): void
+  + tuChoi(canBoId: number, muc: MucDuyet, lyDo: string): void
+  + khoaCongTy(canBoId: number, congTyId: number, lyDo: string): void
+}
+package "Tuyển dụng" <<subsystem>> {
+  class TinTuyenDungService
+  class TimKiemService
+  class DuyetService
+  class HetHanJob {
+    + chay(): void  // 00:00 hằng ngày
+  }
+  class TinTuyenDungRepository
+  class CongTyRepository
+  class TinTuyenDung {
+    - id: number
+    - tieuDe: string
+    - hanNop: Date
+    - luongMin: number
+    - luongMax: number
+    - trangThai: TrangThaiTin
+  }
+  enum TrangThaiTin {
+    NHAP
+    CHO_DUYET
+    DANG_TUYEN
+    BI_TU_CHOI
+    HET_HAN
+    DA_DONG
+  }
+}
+class TinTuyenDungController
+class DuyetController
+class UngTuyenService
+class ChatbotService
+interface IThongBao <<interface>>
+
+TinTuyenDungService ..|> ITinTuyenDung
+TimKiemService ..|> ITinTuyenDung
+DuyetService ..|> IDuyet
+TinTuyenDungController ..> ITinTuyenDung
+DuyetController ..> IDuyet
+UngTuyenService ..> ITinTuyenDung
+ChatbotService ..> ITinTuyenDung
+DuyetService ..> IThongBao
+TinTuyenDungService --> TinTuyenDungRepository
+TimKiemService --> TinTuyenDungRepository
+DuyetService --> TinTuyenDungRepository
+DuyetService --> CongTyRepository
+HetHanJob --> TinTuyenDungRepository
+TinTuyenDungRepository ..> TinTuyenDung
+TinTuyenDung --> TrangThaiTin
+@enduml

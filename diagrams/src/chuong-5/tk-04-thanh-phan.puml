@@ -1,0 +1,43 @@
+@startuml tk-04-thanh-phan
+!include ../_chung/style.iuml
+title Biểu đồ thành phần
+skinparam componentStyle uml2
+component "Web client" as WEB
+component "API Gateway / Controllers" as CTRL
+component "Auth module" as AUTH
+component "Profile module" as PROF
+component "Job module" as JOB
+component "Application module" as APPL
+component "Chatbot module" as BOT
+component "Notification module" as NOTI
+component "Statistics module" as STAT
+component "Persistence (Prisma Client)" as ORM
+component "File storage adapter" as FILE
+component "AI adapter" as AIA
+component "Mail adapter" as MAIL
+component "Scheduler / Worker" as SCH
+WEB --> CTRL
+CTRL --> AUTH
+CTRL --> PROF
+CTRL --> JOB
+CTRL --> APPL
+CTRL --> BOT
+CTRL --> STAT
+APPL --> JOB
+APPL --> PROF
+APPL --> NOTI
+JOB --> NOTI
+BOT --> JOB
+BOT --> AIA
+NOTI --> MAIL
+SCH --> JOB : đóng tin hết hạn
+SCH --> NOTI : gửi email trong hàng đợi
+AUTH --> ORM
+PROF --> ORM
+PROF --> FILE
+JOB --> ORM
+APPL --> ORM
+BOT --> ORM
+NOTI --> ORM
+STAT --> ORM
+@enduml

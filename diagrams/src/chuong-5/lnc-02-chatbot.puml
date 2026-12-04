@@ -1,0 +1,59 @@
+@startuml lnc-02-chatbot
+!include ../_chung/style.iuml
+title Biểu đồ lớp ngữ cảnh: hệ thống con Chatbot
+skinparam classAttributeIconSize 0
+hide circle
+interface IChatbot <<interface>> {
+  + moPhien(taiKhoanId?: number): PhienChat
+  + hoi(phienId: string, cauHoi: string): TraLoiDto
+  + danhGia(tinNhanId: number, huuIch: boolean): void
+}
+interface ITriThuc <<interface>> {
+  + timLienQuan(cauHoi: string, gioiHan: number): TriThuc[]
+  + luu(triThuc: TriThuc): TriThuc
+  + layCauHoiChuaTraLoi(): TinNhan[]
+}
+package "Chatbot" <<subsystem>> {
+  class ChatbotService {
+    - boLoc: BoLocDuLieuCaNhan
+    - triThucRepo: TriThucRepository
+    - tinNhanRepo: TinNhanRepository
+    - congAI: ICongAI
+    + hoi(...)
+    - ghepLoiNhac(...): string
+    - kiemTraTraLoi(vanBan: string): boolean
+  }
+  class TriThucService {
+    + timLienQuan(...)
+    + luu(...)
+  }
+  class BoLocDuLieuCaNhan {
+    + loc(vanBan: string): string
+  }
+  class TriThucRepository
+  class TinNhanRepository
+  interface ICongAI <<interface>> {
+    + sinhTraLoi(loiNhac: string, timeoutMs: number): KetQuaAI
+  }
+}
+class ChatbotController
+class TriThucController
+class LLMHttpAdapter <<infrastructure>> {
+  - apiKey: string
+  - model: string
+  + sinhTraLoi(...)
+}
+interface ITinTuyenDung <<interface>>
+
+ChatbotService ..|> IChatbot
+TriThucService ..|> ITriThuc
+ChatbotController ..> IChatbot
+TriThucController ..> ITriThuc
+ChatbotService --> BoLocDuLieuCaNhan
+ChatbotService --> TriThucRepository
+ChatbotService --> TinNhanRepository
+ChatbotService --> ICongAI
+ChatbotService ..> ITinTuyenDung
+TriThucService --> TriThucRepository
+LLMHttpAdapter ..|> ICongAI
+@enduml
