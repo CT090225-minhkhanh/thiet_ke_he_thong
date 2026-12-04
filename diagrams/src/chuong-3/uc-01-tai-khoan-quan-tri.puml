@@ -26,6 +26,8 @@ rectangle "Hệ thống Tìm việc làm" {
 Khach --> UC01
 UC01 ..> UC011 : <<include>>
 UC011 --> Email
+UC02 --> Email
+UC15 --> Email
 NguoiDung --> UC02
 QTV --> UC15
 

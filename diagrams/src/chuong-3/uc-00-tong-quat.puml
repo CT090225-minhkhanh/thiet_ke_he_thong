@@ -60,10 +60,12 @@ QTV --> UC15
 
 UC12 --> AI
 UC01 --> Email
+UC02 --> Email
+UC15 --> Email
 
 note bottom of UC02
   Đăng nhập là điều kiện trước của mọi UC
   do Người dùng (và các tác nhân con) thực hiện,
-  nên không vẽ <<include>> tới UC02.
+  nên không vẽ quan hệ include tới UC02.
 end note
 @enduml
