@@ -6,7 +6,7 @@
 
 | Thư mục | Nội dung |
 |---|---|
-| `docs/` | Tài liệu, mỗi chương một tệp, theo đúng khung yêu cầu (xem [docs/README.md](docs/README.md)) |
+| `docs/` | Tài liệu, mỗi chương một thư mục, mỗi mục một tệp, theo đúng khung yêu cầu (xem [docs/README.md](docs/README.md)) |
 | `diagrams/src/` | Mã nguồn PlantUML (`.puml`), chia theo chương |
 | `diagrams/png/` | Ảnh xuất từ PlantUML, dùng để chèn vào tài liệu |
 | `src/` | Mã nguồn demo (làm sau, không bắt buộc) |
@@ -27,4 +27,4 @@ cd diagrams
 plantuml -charset UTF-8 -tpng -o ../../png/chuong-3 src/chuong-3/*.puml
 ```
 
-Hoặc dùng tiện ích PlantUML trong VS Code. Tên actor, use case, lớp, bảng phải khớp [Từ điển thuật ngữ](docs/chuong-1-gioi-thieu.md).
+Hoặc dùng tiện ích PlantUML trong VS Code. Tên actor, use case, lớp, bảng phải khớp [Từ điển thuật ngữ](docs/chuong-1-gioi-thieu/1.3-tu-dien-thuat-ngu.md).
