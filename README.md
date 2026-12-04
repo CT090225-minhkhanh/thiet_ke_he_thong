@@ -8,7 +8,7 @@
 |---|---|
 | `docs/` | Tài liệu, mỗi chương một thư mục, mỗi mục một tệp, theo đúng khung yêu cầu (xem [docs/README.md](docs/README.md)) |
 | `diagrams/src/` | Mã nguồn PlantUML (`.puml`), chia theo chương |
-| `diagrams/drawio/` | Sơ đồ vẽ trên draw.io (`.drawio`), mở bằng app.diagrams.net. Hiện có: lược đồ CSDL |
+| `diagrams/drawio/` | Toàn bộ sơ đồ chương 3–5 dạng draw.io (`.drawio`), mở bằng app.diagrams.net; mỗi hình trong tài liệu có link mở trực tiếp. Lược đồ CSDL vẽ bằng hình khối draw.io; các sơ đồ UML khác dùng khối PlantUML của draw.io (bấm đúp vào hình để sửa) |
 | `diagrams/figma/` | Ảnh xuất từ Figma: giao diện chatbot (link file Figma ở mục 5.8) |
 | `diagrams/png/` | Ảnh xuất từ PlantUML và draw.io, dùng để chèn vào tài liệu |
 | `src/` | Mã nguồn demo (làm sau, không bắt buộc) |
