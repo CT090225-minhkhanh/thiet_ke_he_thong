@@ -1,0 +1,25 @@
+@startuml ptuc-04-tim-kiem
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha phân tích: UC04 Tìm kiếm việc làm
+autonumber
+actor "Khách / Ứng viên" as ND
+boundary "GiaoDienTimKiem" as GD
+control "DieuKhienTimKiem" as DK
+entity "TinTuyenDung" as TIN
+entity "NganhNghe" as NN
+ND -> GD : mở trang tìm việc
+GD -> DK : layDanhMuc()
+DK -> NN : lấy danh sách ngành nghề
+DK --> GD : danh mục bộ lọc
+ND -> GD : nhập từ khoá, chọn bộ lọc, bấm "Tìm kiếm"
+GD -> DK : timKiem(tuKhoa, boLoc, trang)
+DK -> TIN : lấy tin Đang tuyển, còn hạn,\ncông ty Đã duyệt (BR4), khớp điều kiện
+alt không có kết quả
+  DK -> TIN : lấy tin mới nhất cùng ngành
+  DK --> GD : gợi ý thay thế
+  GD --> ND : "Không tìm thấy tin phù hợp"
+else có kết quả
+  DK --> GD : danh sách 20 tin, tổng số kết quả
+  GD --> ND : hiển thị danh sách
+end
+@enduml

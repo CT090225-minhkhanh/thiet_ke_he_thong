@@ -1,0 +1,47 @@
+@startuml lnc-04-tai-khoan
+!include ../_chung/style.iuml
+title Biểu đồ lớp ngữ cảnh: hệ thống con Tài khoản & phân quyền
+skinparam classAttributeIconSize 0
+hide circle
+interface IXacThuc <<interface>> {
+  + dangKy(dto: DangKyDto): TaiKhoan
+  + xacThucEmail(ma: string): void
+  + dangNhap(email: string, matKhau: string): PhienDangNhap
+  + quenMatKhau(email: string): void
+}
+interface IQuanLyTaiKhoan <<interface>> {
+  + timKiem(loc: LocTaiKhoan): TaiKhoan[]
+  + taoTaiKhoanCanBo(dto: TaoCanBoDto): TaiKhoan
+  + doiTrangThai(id: number, trangThai: TrangThaiTaiKhoan, lyDo: string): void
+}
+package "Tài khoản & phân quyền" <<subsystem>> {
+  class XacThucService
+  class TaiKhoanService
+  class TaiKhoanRepository
+  class BamMatKhau {
+    + bam(matKhau: string): string
+    + soKhop(matKhau: string, bam: string): boolean
+  }
+  class TaiKhoan {
+    - id: number
+    - email: string
+    - matKhauBam: string
+    - vaiTro: VaiTro
+    - trangThai: TrangThaiTaiKhoan
+  }
+}
+class XacThucController
+class QuanTriController
+class JwtGuard
+interface ICongEmail <<interface>>
+XacThucService ..|> IXacThuc
+TaiKhoanService ..|> IQuanLyTaiKhoan
+XacThucController ..> IXacThuc
+QuanTriController ..> IQuanLyTaiKhoan
+JwtGuard ..> IXacThuc
+XacThucService --> TaiKhoanRepository
+XacThucService --> BamMatKhau
+XacThucService ..> ICongEmail
+TaiKhoanService --> TaiKhoanRepository
+TaiKhoanRepository ..> TaiKhoan
+@enduml

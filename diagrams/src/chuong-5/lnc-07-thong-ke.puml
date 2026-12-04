@@ -1,0 +1,32 @@
+@startuml lnc-07-thong-ke
+!include ../_chung/style.iuml
+title Biểu đồ lớp ngữ cảnh: hệ thống con Thống kê & quản trị
+skinparam classAttributeIconSize 0
+hide circle
+interface IThongKe <<interface>> {
+  + tongHop(tuNgay: Date, denNgay: Date, loc: LocThongKe): BaoCaoThongKe
+  + xuatExcel(baoCao: BaoCaoThongKe): Buffer
+}
+package "Thống kê & quản trị" <<subsystem>> {
+  class ThongKeService
+  class XuatExcel
+  class BaoCaoThongKe {
+    - soTinDangTuyen: number
+    - soDonTheoTrangThai: Map<TrangThaiDon, number>
+    - tiLeDat: number
+    - soCauHoiChatbot: number
+    - tiLeChuaTraLoi: number
+  }
+}
+class ThongKeController
+interface IUngTuyen <<interface>>
+interface ITinTuyenDung <<interface>>
+interface IChatbot <<interface>>
+ThongKeService ..|> IThongKe
+ThongKeController ..> IThongKe
+ThongKeService ..> IUngTuyen
+ThongKeService ..> ITinTuyenDung
+ThongKeService ..> IChatbot
+ThongKeService --> XuatExcel
+ThongKeService ..> BaoCaoThongKe
+@enduml
