@@ -8,7 +8,7 @@
 |---|---|
 | `docs/` | Tài liệu, mỗi chương một thư mục, mỗi mục một tệp, theo đúng khung yêu cầu (xem [docs/README.md](docs/README.md)) |
 | `diagrams/src/` | Bản PlantUML (`.puml`) dùng để dựng bản đầu, nay chỉ để tham khảo; bản chính là file draw.io |
-| `diagrams/drawio/` | Toàn bộ sơ đồ chương 3–5 dạng draw.io (`.drawio`), vẽ bằng hình khối gốc của draw.io nên sửa trực tiếp được trên app.diagrams.net; mỗi hình trong tài liệu có link mở trực tiếp |
+| `diagrams/drawio/` | Toàn bộ sơ đồ chương 3–5 dạng draw.io (`.drawio`), vẽ bằng hình khối gốc của draw.io nên bản lưu trong repo. Bản dùng chung để cả nhóm cùng sửa nằm trên [Google Drive](https://drive.google.com/drive/folders/1ubVB58ThtlWWYAFQPeNSHMiZBIMDdLvD); link dưới mỗi hình trong tài liệu mở thẳng bản Drive. File trong repo và ảnh PNG không tự cập nhật theo bản Drive |
 | `diagrams/figma/` | Ảnh xuất từ Figma: các màn hình nghiệp vụ và giao diện chatbot (link file Figma ở mục 5.8) |
 | `diagrams/png/` | Ảnh xuất từ các file draw.io, dùng để chèn vào tài liệu |
 | `src/` | Mã nguồn demo (làm sau, không bắt buộc) |
