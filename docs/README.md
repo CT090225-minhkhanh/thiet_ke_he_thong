@@ -10,4 +10,4 @@ Mỗi chương là một thư mục, mỗi mục là một tệp, đặt tên v�
 | 4. Phân tích | [chuong-4-phan-tich/](chuong-4-phan-tich/) | 4.1 Kiến trúc hệ thống, mô hình miền · 4.2 Biểu đồ tuần tự pha phân tích, cơ chế phân tích |
 | 5. Thiết kế | [chuong-5-thiet-ke/](chuong-5-thiet-ke/) | Hệ thống con và giao diện · gói thiết kế · cơ chế thiết kế/triển khai · mô hình tiến trình · tuần tự pha thiết kế · lớp ngữ cảnh · CSDL · bản mẫu giao diện |
 
-Ảnh biểu đồ nằm ở `diagrams/png/`, mã nguồn PlantUML ở `diagrams/src/`.
+Ảnh biểu đồ nằm ở `diagrams/png/`, mã nguồn PlantUML ở `diagrams/src/`, sơ đồ draw.io ở `diagrams/drawio/` (mỗi hình draw.io có kèm link mở trực tiếp trên app.diagrams.net).
