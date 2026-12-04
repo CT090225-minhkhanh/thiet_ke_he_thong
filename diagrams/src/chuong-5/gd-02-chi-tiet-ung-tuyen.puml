@@ -1,0 +1,30 @@
+@startsalt gd-02-chi-tiet-ung-tuyen
+{
+{+
+  { <b>Thực tập sinh Java Backend</b> }
+  { Công ty ABC · Hà Nội · Thực tập · 3–5 triệu · Còn 16 ngày }
+  { [Ứng tuyển] | [♡ Lưu tin] }
+  ..
+  { <b>Mô tả công việc</b> }
+  { Tham gia phát triển API... }
+  { <b>Yêu cầu</b> }
+  { Sinh viên năm 3–4, biết Java, SQL... }
+  { <b>Quyền lợi</b> }
+  { Hỗ trợ 3–5 triệu/tháng, có mentor... }
+  { <b>Kỹ năng:</b> Java · Spring · SQL }
+}
+.
+{+
+  { <b>Ứng tuyển: Thực tập sinh Java Backend</b> }
+  ..
+  { <b>Chọn CV</b> }
+  { (X) CV_Java_2026.pdf (mặc định) | [Xem] }
+  { () CV_TiengAnh.pdf | [Xem] }
+  { [+ Tải CV khác] }
+  { <b>Thư giới thiệu (tuỳ chọn, tối đa 2.000 ký tự)</b> }
+  { "Em là sinh viên năm 4...                    " }
+  { [X] Tôi đồng ý chia sẻ hồ sơ và CV với nhà tuyển dụng của tin này }
+  { [Huỷ] | [Nộp đơn] }
+}
+}
+@endsalt

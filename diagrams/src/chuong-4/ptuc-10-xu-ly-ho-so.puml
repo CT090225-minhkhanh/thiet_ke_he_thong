@@ -1,0 +1,51 @@
+@startuml ptuc-10-xu-ly-ho-so
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha phân tích: UC10 Xử lý hồ sơ ứng viên
+autonumber
+actor "Nhà tuyển dụng" as NTD
+boundary "GiaoDienDanhSachDon" as DS
+boundary "GiaoDienChiTietDon" as CTD
+control "DieuKhienXuLyHoSo" as DK
+entity "TinTuyenDung" as TIN
+entity "DonUngTuyen" as DON
+entity "HoSoUngVien" as HS
+entity "CV" as CV
+entity "LichSuTrangThaiDon" as LS
+entity "LichPhongVan" as LPV
+control "DieuKhienThongBao" as DKTB
+
+NTD -> DS : chọn tin
+DS -> DK : layDanhSachDon(tin, boLoc)
+DK -> TIN : kiểm tra tin thuộc công ty của NTD (BR3)
+alt không thuộc công ty
+  DK --> DS : từ chối truy cập
+else thuộc công ty
+  DK -> DON : lấy đơn theo tin và bộ lọc
+  DK --> DS : danh sách đơn
+  NTD -> DS : chọn một đơn
+  DS -> DK : xemDon(don)
+  DK -> HS : lấy hồ sơ ứng viên
+  DK -> CV : lấy CV đã nộp
+  DK -> LS : lấy lịch sử trạng thái
+  DK --> CTD : chi tiết đơn
+  CTD --> NTD : hiển thị, kèm các trạng thái hợp lệ tiếp theo (BR7)
+  NTD -> CTD : chọn trạng thái mới, nhập lời nhắn
+  opt trạng thái mới là Mời phỏng vấn (UC10.1)
+    NTD -> CTD : nhập lịch phỏng vấn
+  end
+  CTD -> DK : capNhatTrangThai(don, trangThaiMoi, loiNhan, lich)
+  DK -> DON : kiểm tra chuyển đổi hợp lệ, đơn chưa rút
+  alt không hợp lệ hoặc đã rút
+    DK --> CTD : lỗi, trạng thái mới nhất
+  else hợp lệ
+    DK -> DON : cập nhật trạng thái
+    DK -> LS : ghi lịch sử (cũ, mới, người đổi)
+    opt có lịch phỏng vấn
+      DK -> LPV : lưu lịch
+    end
+    DK -> DKTB : guiThongBao(đổi trạng thái, ứng viên)
+    DK --> CTD : trạng thái mới
+  end
+  CTD --> NTD : kết quả
+end
+@enduml

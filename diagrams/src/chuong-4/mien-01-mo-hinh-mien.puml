@@ -1,0 +1,155 @@
+@startuml mien-01-mo-hinh-mien
+!include ../_chung/style.iuml
+title Mô hình miền (lớp khái niệm, không có thao tác)
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #2F5597
+
+class TaiKhoan {
+  email
+  mat_khau_bam
+  vai_tro
+  trang_thai
+  so_lan_sai
+  ngay_tao
+}
+class UngVien {
+  ho_ten
+  ma_sinh_vien
+  nganh_hoc
+  nam_tot_nghiep
+  so_dien_thoai
+}
+class HoSoUngVien {
+  gioi_thieu
+  hoc_van
+  kinh_nghiem
+  vi_tri_mong_muon
+  dia_diem_mong_muon
+  ngay_cap_nhat
+}
+class CV {
+  ten_cv
+  nguon
+  duong_dan_tep
+  kich_thuoc
+  la_mac_dinh
+  ngay_cap_nhat
+}
+class KyNang {
+  ten
+  nhom
+}
+class CongTy {
+  ten
+  ma_so_thue
+  dia_chi
+  linh_vuc
+  quy_mo
+  website
+  trang_thai_duyet
+}
+class NhaTuyenDung {
+  ho_ten
+  chuc_vu
+  so_dien_thoai
+  trang_thai_duyet
+}
+class CanBo {
+  ho_ten
+  don_vi
+}
+class NganhNghe {
+  ten
+}
+class TinTuyenDung {
+  tieu_de
+  mo_ta
+  yeu_cau
+  quyen_loi
+  dia_diem
+  hinh_thuc
+  cap_bac
+  luong_min
+  luong_max
+  so_luong
+  han_nop
+  trang_thai
+  ngay_duyet
+}
+class TinDaLuu {
+  thoi_diem_luu
+}
+class DonUngTuyen {
+  thu_gioi_thieu
+  dong_y_chia_se_luc
+  thoi_diem_nop
+  trang_thai
+}
+class LichSuTrangThaiDon {
+  trang_thai_cu
+  trang_thai_moi
+  thoi_diem
+  ghi_chu
+}
+class LichPhongVan {
+  thoi_gian
+  hinh_thuc
+  dia_diem_hoac_lien_ket
+  ghi_chu
+}
+class ThongBao {
+  tieu_de
+  noi_dung
+  lien_ket
+  da_doc
+  thoi_diem
+}
+class PhienChat {
+  ma_phien_trinh_duyet
+  bat_dau
+  ket_thuc
+}
+class TinNhan {
+  nguoi_gui
+  noi_dung
+  chua_tra_loi_duoc
+  danh_gia
+  thoi_diem
+}
+class TriThucChatbot {
+  chu_de
+  cau_hoi_mau
+  noi_dung_tra_loi
+  tu_khoa
+  trang_thai
+  ngay_cap_nhat
+}
+
+TaiKhoan "1" -- "0..1" UngVien
+TaiKhoan "1" -- "0..1" NhaTuyenDung
+TaiKhoan "1" -- "0..1" CanBo
+UngVien "1" *-- "1" HoSoUngVien
+UngVien "1" *-- "0..5" CV
+HoSoUngVien "0..*" -- "0..*" KyNang
+CongTy "1" o-- "1..*" NhaTuyenDung : có
+CongTy "1" *-- "0..*" TinTuyenDung : đăng
+NhaTuyenDung "1" -- "0..*" TinTuyenDung : tạo
+TinTuyenDung "0..*" -- "1" NganhNghe
+TinTuyenDung "0..*" -- "0..*" KyNang : yêu cầu
+UngVien "1" -- "0..*" TinDaLuu
+TinDaLuu "0..*" -- "1" TinTuyenDung
+UngVien "1" -- "0..*" DonUngTuyen : nộp
+DonUngTuyen "0..*" -- "1" TinTuyenDung : vào
+DonUngTuyen "0..*" -- "1" CV : kèm
+DonUngTuyen "1" *-- "1..*" LichSuTrangThaiDon
+DonUngTuyen "1" *-- "0..1" LichPhongVan
+TaiKhoan "1" -- "0..*" ThongBao : nhận
+TaiKhoan "0..1" -- "0..*" PhienChat
+PhienChat "1" *-- "1..*" TinNhan
+TinNhan "0..*" -- "0..*" TriThucChatbot : nguồn
+CanBo "1" -- "0..*" TriThucChatbot : cập nhật
+CanBo "0..1" -- "0..*" TinTuyenDung : duyệt
+@enduml

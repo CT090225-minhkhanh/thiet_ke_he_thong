@@ -1,0 +1,40 @@
+@startuml tktt-10-xu-ly-ho-so
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha thiết kế: UC10 Cập nhật trạng thái đơn
+autonumber
+actor "Nhà tuyển dụng" as NTD
+participant ":ChiTietDon\n(React)" as FE
+participant ":XuLyHoSoController" as C
+participant ":JwtGuard" as G
+participant ":XuLyHoSoService" as S
+participant ":DonUngTuyenRepository" as DR
+participant ":MayTrangThaiDon" as M
+participant ":IThongBao" as ITB
+participant ":NhatKyService" as NK
+
+NTD -> FE : chọn trạng thái mới, bấm "Cập nhật"
+FE -> C : PATCH /api/don-ung-tuyen/{id}/trang-thai\n{trangThaiMoi, loiNhan, lichPhongVan?, phienBan}
+C -> G : canActivate(req): boolean
+G --> C : true (vai_tro = NHA_TUYEN_DUNG)
+C -> S : capNhatTrangThai(ntdId: number, donId: number,\ndto: CapNhatTrangThaiDto): DonUngTuyen
+S -> DR : layKemTinVaCongTy(donId): DonUngTuyen
+S -> S : kiemTraCungCongTy(don, ntdId)  // BR3
+alt khác công ty
+  S -> NK : ghi(TRUY_CAP_TRAI_PHEP, ntdId, donId): void
+  S --> C : throw ForbiddenException
+  C --> FE : 403 Forbidden
+else
+  S -> M : hopLe(tu: TrangThaiDon, den: TrangThaiDon): boolean  // BR7
+  alt không hợp lệ hoặc phienBan cũ
+    S --> C : throw XungDotTrangThaiError
+    C --> FE : 409 Conflict + trạng thái mới nhất
+  else
+    S -> DR : capNhatTrangThai(donId, den, loiNhan,\nlich?: LichPhongVan, phienBan): DonUngTuyen
+    note right: một giao dịch: cập nhật đơn,\nghi LichSuTrangThaiDon, lưu LichPhongVan
+    S -> NK : ghi(DOI_TRANG_THAI_DON, ntdId, donId): void
+    S -> ITB : guiThongBao(SuKien.DOI_TRANG_THAI,\n[ungVienTaiKhoanId], donId): void
+    S --> C : don
+    C --> FE : 200 OK {trangThai, lichSu}
+  end
+end
+@enduml

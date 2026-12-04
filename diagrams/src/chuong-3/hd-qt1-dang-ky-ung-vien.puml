@@ -1,0 +1,46 @@
+@startuml hd-qt1-dang-ky-ung-vien
+!include ../_chung/style.iuml
+title QT1. Đăng ký tài khoản và lập hồ sơ ứng viên
+|Ứng viên|
+start
+:Chọn "Đăng ký", chọn loại Ứng viên;
+:Nhập họ tên, email, mật khẩu,\ntích đồng ý chính sách dữ liệu;
+|Hệ thống|
+:Kiểm tra dữ liệu;
+if (Hợp lệ và email chưa dùng?) then (không)
+  |Ứng viên|
+  :Xem lỗi, sửa thông tin;
+  detach
+else (có)
+  |Hệ thống|
+  :Tạo tài khoản (Chưa xác thực)\nvà hồ sơ ứng viên rỗng;
+  :Sinh mã xác thực (hạn 24 giờ);
+  |Dịch vụ Email|
+  :Gửi email chứa liên kết xác thực;
+endif
+|Ứng viên|
+:Mở email, bấm liên kết;
+|Hệ thống|
+if (Mã đúng và còn hạn?) then (không)
+  :Báo lỗi, cho gửi lại email;
+  stop
+else (có)
+  :Chuyển tài khoản sang Hoạt động;
+endif
+|Ứng viên|
+:Đăng nhập;
+:Cập nhật hồ sơ (học vấn,\nkinh nghiệm, kỹ năng);
+if (Cách tạo CV?) then (từ mẫu)
+  :Chọn mẫu, chỉnh nội dung;
+  |Hệ thống|
+  :Sinh PDF từ mẫu;
+else (tải lên)
+  |Ứng viên|
+  :Chọn tệp PDF;
+  |Hệ thống|
+  :Kiểm tra PDF, tối đa 5 MB;
+endif
+|Hệ thống|
+:Lưu CV, đặt mặc định nếu là CV đầu tiên;
+stop
+@enduml

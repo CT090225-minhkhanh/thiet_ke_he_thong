@@ -1,0 +1,43 @@
+@startuml hd-qt2-dang-ky-doanh-nghiep
+!include ../_chung/style.iuml
+title QT2. Đăng ký doanh nghiệp và được duyệt
+|Nhà tuyển dụng|
+start
+:Chọn "Đăng ký", chọn loại Nhà tuyển dụng;
+:Nhập thông tin cá nhân và công ty\n(tên, mã số thuế, địa chỉ, lĩnh vực);
+|Hệ thống|
+:Kiểm tra dữ liệu;
+if (Mã số thuế đã có?) then (có)
+  :Gắn nhà tuyển dụng vào công ty đã có\n(chờ duyệt gia nhập, BR13);
+else (chưa)
+  :Tạo công ty ở trạng thái Chờ duyệt;
+endif
+:Tạo tài khoản, gửi email xác thực;
+|Nhà tuyển dụng|
+:Xác thực email, đăng nhập;
+note right: Trước khi được duyệt chỉ\nxem và sửa hồ sơ công ty
+|Cán bộ hỗ trợ việc làm|
+:Mở hàng chờ duyệt, xem thông tin công ty;
+:Tra cứu mã số thuế (thủ công, bên ngoài);
+if (Thông tin hợp lệ?) then (có)
+  |Hệ thống|
+  :Công ty → Đã duyệt,\nnhà tuyển dụng được duyệt;
+else (không)
+  |Cán bộ hỗ trợ việc làm|
+  :Nhập lý do từ chối (BR12);
+  |Hệ thống|
+  :Công ty → Bị từ chối;
+endif
+|Hệ thống|
+:Gửi thông báo và email kết quả;
+|Nhà tuyển dụng|
+if (Kết quả?) then (được duyệt)
+  :Bắt đầu đăng tin (QT3);
+  stop
+else (bị từ chối)
+  :Sửa thông tin, "Gửi duyệt lại";
+  |Hệ thống|
+  :Công ty → Chờ duyệt;
+  detach
+endif
+@enduml

@@ -1,0 +1,46 @@
+@startuml hd-qt5-hoi-chatbot
+!include ../_chung/style.iuml
+title QT5. Hỏi đáp với chatbot
+|Người dùng|
+start
+:Mở khung chat;
+|Hệ thống|
+:Tạo hoặc mở lại phiên chat,\nhiển thị lời chào và câu gợi ý;
+repeat
+  |Người dùng|
+  :Nhập câu hỏi (tối đa 500 ký tự);
+  |Hệ thống|
+  :Lưu tin nhắn, lọc thông tin cá nhân\n(email, SĐT, số căn cước);
+  :Tìm tối đa 3 mục tri thức liên quan;
+  if (Tìm thấy tri thức?) then (không)
+    :Trả lời mặc định, gợi ý liên hệ Cán bộ;
+    :Ghi vào "câu hỏi chưa trả lời được";
+  else (có)
+    :Ghép lời nhắc: hướng dẫn, tri thức,\ncâu hỏi đã lọc, lịch sử gần nhất;
+    |Dịch vụ AI|
+    :Sinh câu trả lời\n(kèm bộ lọc nếu là nhu cầu tìm việc);
+    |Hệ thống|
+    if (Có phản hồi trong 8 giây?) then (không)
+      :Báo "Chatbot đang bận",\ncho gửi lại;
+    else (có)
+      if (Câu trả lời đạt kiểm tra?) then (không)
+        :Thay bằng câu trả lời mặc định;
+      else (có)
+        :Hiển thị câu trả lời,\nnhãn "Trả lời tự động" và nguồn;
+        if (Có bộ lọc tìm việc?) then (có)
+          :Đối chiếu danh mục,\nhiển thị thẻ gợi ý bộ lọc;
+        else (không)
+        endif
+      endif
+    endif
+  endif
+  |Người dùng|
+repeat while (Hỏi tiếp?) is (có)
+->không;
+if (Bấm "Xem kết quả" trên thẻ gợi ý?) then (có)
+  |Hệ thống|
+  :Mở trang tìm việc với bộ lọc điền sẵn;
+else (không)
+endif
+stop
+@enduml

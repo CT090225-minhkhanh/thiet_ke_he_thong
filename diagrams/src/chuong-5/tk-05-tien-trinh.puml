@@ -1,0 +1,41 @@
+@startuml tk-05-tien-trinh
+!include ../_chung/style.iuml
+title Mô hình tiến trình
+|Tiến trình API (event loop)|
+start
+:Nhận request HTTPS;
+:Xác thực JWT, kiểm tra vai trò;
+if (Loại xử lý?) then (nghiệp vụ thường)
+  :Gọi service, đọc/ghi CSDL\ntrong một giao dịch;
+  if (Có sự kiện cần thông báo?) then (có)
+    :Ghi ThongBao +\nxếp email vào hàng đợi (bảng HangDoiEmail);
+  endif
+else (hỏi chatbot)
+  :Truy xuất tri thức;
+  :Gọi Dịch vụ AI bất đồng bộ\n(await, timeout 8 s);
+  if (Kịp thời gian?) then (có)
+    :Trả câu trả lời;
+  else (không)
+    :Huỷ yêu cầu, trả câu mặc định;
+  endif
+endif
+:Trả response;
+stop
+|Tiến trình nền (worker)|
+start
+fork
+  repeat
+    :Mỗi 30 giây lấy email chờ gửi;
+    :Gửi qua SMTP, thử lại tối đa 3 lần;
+  repeat while (đang chạy?)
+fork again
+  repeat
+    :00:00 hằng ngày: chuyển tin\nquá hạn nộp sang Hết hạn;
+  repeat while (đang chạy?)
+fork again
+  repeat
+    :02:00 hằng ngày: sao lưu CSDL,\nxoá phiên chat của Khách quá 30 ngày;
+  repeat while (đang chạy?)
+end fork
+stop
+@enduml

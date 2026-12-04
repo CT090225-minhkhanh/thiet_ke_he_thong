@@ -1,0 +1,24 @@
+@startsalt gd-01-tim-viec
+{+
+  {* Trang chủ | Tìm việc | Đơn ứng tuyển của tôi | Tin đã lưu | Thông báo (3) | Nguyễn Văn A }
+  ..
+  { "Java, kế toán, tên công ty...   " | ^Ngành nghề^ | ^Địa điểm^ | ^Hình thức^ | ^Kinh nghiệm^ | [Tìm kiếm] }
+  { [Lọc nâng cao ▾] | Đang lọc: <b>CNTT</b> [x] | <b>Hà Nội</b> [x] | <b>Thực tập</b> [x] }
+  ..
+  { 128 tin phù hợp | . | Sắp xếp: ^Phù hợp nhất^ }
+  {+
+    { <b>Thực tập sinh Java Backend</b> | . | [♡ Lưu] }
+    { Công ty ABC · Hà Nội · 3–5 triệu · Hạn nộp 20/12/2026 }
+  }
+  {+
+    { <b>Lập trình viên Web (Fresher)</b> | . | [♥ Đã lưu] }
+    { Công ty XYZ · Hà Nội · 8–12 triệu · Hạn nộp 31/12/2026 }
+  }
+  {+
+    { <b>Kỹ sư kiểm thử phần mềm</b> | . | [♡ Lưu] }
+    { Công ty DEF · Hà Nội · Thoả thuận · Hạn nộp 15/01/2027 }
+  }
+  { [< Trước] | 1 | 2 | 3 | ... | 7 | [Sau >] }
+  { . | . | . | . | . | [💬 Hỏi chatbot] }
+}
+@endsalt

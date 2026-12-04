@@ -1,0 +1,40 @@
+@startuml tktt-06-ung-tuyen
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha thiết kế: UC06 Ứng tuyển (luồng nộp đơn)
+autonumber
+actor "Ứng viên" as UV
+participant ":FormUngTuyen\n(React)" as FE
+participant ":UngTuyenController" as C
+participant ":JwtGuard" as G
+participant ":UngTuyenService" as S
+participant ":ITinTuyenDung" as ITIN
+participant ":CVRepository" as CVR
+participant ":DonUngTuyenRepository" as DR
+participant ":IThongBao" as ITB
+
+UV -> FE : bấm "Nộp đơn"
+FE -> C : POST /api/don-ung-tuyen\n{tinId, cvId, thuGioiThieu, dongY}
+C -> G : canActivate(req): boolean
+G --> C : true (vai_tro = UNG_VIEN)
+C -> S : nopDon(ungVienId: number, dto: NopDonDto): DonUngTuyen
+S -> ITIN : kiemTraNhanDon(tinId: number): boolean
+alt tin không còn nhận đơn (BR2)
+  S --> C : throw TinNgungNhanDonError
+  C --> FE : 409 Conflict
+else
+  S -> CVR : timTheoId(cvId): CV
+  S -> S : kiemTraChuSoHuu(cv, ungVienId)
+  S -> DR : timDonHieuLuc(ungVienId, tinId): DonUngTuyen | null
+  alt đã có đơn (BR1)
+    S --> C : throw DonDaTonTaiError
+    C --> FE : 409 Conflict + donId
+  else
+    S -> DR : taoDonKemLichSu(don: DonUngTuyen,\nlichSu: LichSuTrangThaiDon): DonUngTuyen
+    note right: một giao dịch CSDL;\nUNIQUE(ung_vien_id, tin_id, lan_nop)
+    S -> ITB : guiThongBao(su_kien: SuKien.NOP_DON,\nnguoiNhan: number[], doiTuongId: number): void
+    S --> C : don
+    C --> FE : 201 Created {donId, trangThai: DA_NOP}
+    FE --> UV : trang xác nhận
+  end
+end
+@enduml
