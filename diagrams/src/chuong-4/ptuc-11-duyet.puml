@@ -1,0 +1,34 @@
+@startuml ptuc-11-duyet
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha phân tích: UC11 Duyệt tin tuyển dụng
+autonumber
+actor "Cán bộ hỗ trợ\nviệc làm" as CB
+boundary "GiaoDienHangChoDuyet" as GD
+control "DieuKhienDuyet" as DK
+entity "TinTuyenDung" as TIN
+entity "CongTy" as CT
+control "DieuKhienThongBao" as DKTB
+CB -> GD : mở "Chờ duyệt"
+GD -> DK : layHangCho(loai = tin)
+DK -> TIN : lấy tin Chờ duyệt, cũ nhất trước
+DK --> GD : hàng chờ
+CB -> GD : chọn một tin
+GD -> DK : xemTin(tin)
+DK -> CT : lấy thông tin công ty
+DK --> GD : nội dung tin, công ty
+CB -> GD : chọn "Duyệt" hoặc "Từ chối" (kèm lý do)
+GD -> DK : xuLy(tin, quyetDinh, lyDo)
+DK -> TIN : kiểm tra vẫn Chờ duyệt
+alt đã được xử lý trước đó
+  DK --> GD : báo, làm mới hàng chờ
+else duyệt
+  DK -> CT : kiểm tra công ty Đã duyệt
+  DK -> TIN : chuyển Đang tuyển, lưu người duyệt
+  DK -> DKTB : guiThongBao(tin được duyệt, NTD)
+  DK --> GD : thành công
+else từ chối
+  DK -> TIN : chuyển Bị từ chối, lưu lý do (BR12)
+  DK -> DKTB : guiThongBao(tin bị từ chối + lý do, NTD)
+  DK --> GD : thành công
+end
+@enduml

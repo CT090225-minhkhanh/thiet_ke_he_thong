@@ -1,0 +1,28 @@
+@startuml ptuc-02-dang-nhap
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha phân tích: UC02 Đăng nhập
+autonumber
+actor "Người dùng" as ND
+boundary "FormDangNhap" as F
+control "DieuKhienXacThuc" as DK
+entity "TaiKhoan" as TK
+ND -> F : nhập email, mật khẩu, bấm "Đăng nhập"
+F -> DK : dangNhap(email, matKhau)
+DK -> TK : tìm tài khoản theo email
+DK -> TK : so khớp mật khẩu, kiểm tra trạng thái
+alt sai thông tin
+  DK -> TK : tăng số lần sai
+  opt sai lần thứ 5
+    DK -> TK : chuyển Tạm khoá 15 phút
+  end
+  DK --> F : lỗi
+  F --> ND : "Email hoặc mật khẩu không đúng"
+else tài khoản Chưa xác thực / bị khoá
+  DK --> F : trạng thái tài khoản
+  F --> ND : thông báo trạng thái
+else hợp lệ
+  DK -> TK : đặt lại số lần sai
+  DK --> F : phiên đăng nhập, vai trò
+  F --> ND : chuyển tới trang chủ theo vai trò
+end
+@enduml

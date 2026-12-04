@@ -1,0 +1,24 @@
+@startsalt gd-07-dang-nhap
+{
+{+
+  { <b>Đăng nhập</b> }
+  { Email | "ban@example.com      " }
+  { Mật khẩu | "********             " }
+  { [Đăng nhập] | Quên mật khẩu? }
+  ..
+  { Chưa có tài khoản? Đăng ký }
+}
+.
+{+
+  { <b>Đăng ký tài khoản</b> }
+  { Loại tài khoản: | (X) Ứng viên | () Nhà tuyển dụng }
+  { Họ tên | "                     " }
+  { Email | "                     " }
+  { Mật khẩu | "                     " }
+  { Nhập lại mật khẩu | "                     " }
+  { Mã sinh viên (tuỳ chọn) | "                     " }
+  { [X] Tôi đồng ý điều khoản và chính sách dữ liệu cá nhân }
+  { [Đăng ký] }
+}
+}
+@endsalt

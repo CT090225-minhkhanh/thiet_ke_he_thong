@@ -1,0 +1,27 @@
+@startuml ptuc-07-theo-doi-don
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha phân tích: UC07 Theo dõi đơn ứng tuyển
+autonumber
+actor "Ứng viên" as UV
+boundary "GiaoDienDonCuaToi" as GD
+control "DieuKhienTheoDoiDon" as DK
+entity "DonUngTuyen" as DON
+entity "LichSuTrangThaiDon" as LS
+entity "LichPhongVan" as LPV
+entity "ThongBao" as TB
+UV -> GD : mở "Đơn ứng tuyển của tôi"
+GD -> DK : layDanhSachDon(ungVien, locTrangThai)
+DK -> DON : lấy đơn của ứng viên
+DK --> GD : danh sách đơn
+GD --> UV : hiển thị
+UV -> GD : chọn một đơn
+GD -> DK : xemChiTiet(don)
+DK -> DON : kiểm tra đơn thuộc ứng viên
+DK -> LS : lấy lịch sử trạng thái
+opt đơn ở Mời phỏng vấn
+  DK -> LPV : lấy lịch phỏng vấn
+end
+DK -> TB : đánh dấu thông báo của đơn là đã đọc
+DK --> GD : chi tiết đơn
+GD --> UV : dòng thời gian trạng thái, lịch phỏng vấn
+@enduml

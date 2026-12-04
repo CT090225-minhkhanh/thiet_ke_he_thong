@@ -1,0 +1,41 @@
+@startuml lnc-06-thong-bao
+!include ../_chung/style.iuml
+title Biểu đồ lớp ngữ cảnh: hệ thống con Thông báo
+skinparam classAttributeIconSize 0
+hide circle
+interface IThongBao <<interface>> {
+  + guiThongBao(suKien: SuKien, nguoiNhan: number[], doiTuongId: number): void
+  + layThongBao(taiKhoanId: number): ThongBao[]
+  + danhDauDaDoc(taiKhoanId: number, id: number): void
+}
+package "Thông báo" <<subsystem>> {
+  class ThongBaoService
+  class MauNoiDung {
+    + tao(suKien: SuKien, duLieu: object): NoiDung
+  }
+  class ThongBaoRepository
+  class HangDoiEmailRepository
+  class GuiEmailJob {
+    + chay(): void  // mỗi 30 giây
+  }
+  interface ICongEmail <<interface>> {
+    + gui(den: string, tieuDe: string, noiDung: string): void
+  }
+}
+class ThongBaoController
+class UngTuyenService
+class XuLyHoSoService
+class DuyetService
+class SmtpMailAdapter <<infrastructure>>
+ThongBaoService ..|> IThongBao
+ThongBaoController ..> IThongBao
+UngTuyenService ..> IThongBao
+XuLyHoSoService ..> IThongBao
+DuyetService ..> IThongBao
+ThongBaoService --> MauNoiDung
+ThongBaoService --> ThongBaoRepository
+ThongBaoService --> HangDoiEmailRepository
+GuiEmailJob --> HangDoiEmailRepository
+GuiEmailJob --> ICongEmail
+SmtpMailAdapter ..|> ICongEmail
+@enduml

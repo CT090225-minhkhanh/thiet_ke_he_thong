@@ -1,0 +1,42 @@
+@startuml lnc-05-ho-so
+!include ../_chung/style.iuml
+title Biểu đồ lớp ngữ cảnh: hệ thống con Hồ sơ ứng viên
+skinparam classAttributeIconSize 0
+hide circle
+interface IHoSoUngVien <<interface>> {
+  + layHoSo(ungVienId: number): HoSoUngVien
+  + capNhatHoSo(ungVienId: number, dto: HoSoDto): HoSoUngVien
+  + layDanhSachCV(ungVienId: number): CV[]
+  + taoCVTuMau(ungVienId: number, mauId: number, noiDung: object): CV
+  + taiCVLen(ungVienId: number, tep: File, ten: string): CV
+  + xoaCV(ungVienId: number, cvId: number): void
+}
+package "Hồ sơ ứng viên" <<subsystem>> {
+  class HoSoService
+  class CVService {
+    - kiemTraToiDa5CV()
+  }
+  class SinhPdfTuMau
+  class UngVienRepository
+  class CVRepository
+  interface IKhoTep <<interface>> {
+    + luu(tep: Buffer): string
+    + doc(duongDan: string): Buffer
+    + xoa(duongDan: string): void
+  }
+}
+class HoSoController
+class UngTuyenService
+class XuLyHoSoService
+class KhoTepCucBo <<infrastructure>>
+HoSoService ..|> IHoSoUngVien
+CVService ..|> IHoSoUngVien
+HoSoController ..> IHoSoUngVien
+UngTuyenService ..> IHoSoUngVien
+XuLyHoSoService ..> IHoSoUngVien
+HoSoService --> UngVienRepository
+CVService --> CVRepository
+CVService --> SinhPdfTuMau
+CVService --> IKhoTep
+KhoTepCucBo ..|> IKhoTep
+@enduml

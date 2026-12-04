@@ -1,0 +1,17 @@
+@startsalt gd-08-ho-so-cv
+{+
+  {* Trang chủ | Tìm việc | Đơn ứng tuyển của tôi | Hồ sơ của tôi }
+  { <b>Hồ sơ của tôi</b> | . | [Sửa] }
+  { Họ tên: Nguyễn Văn A | Ngành: Công nghệ thông tin | Tốt nghiệp: 2027 }
+  { Kỹ năng: Java · SQL · Tiếng Anh B1 }
+  { Vị trí mong muốn: Thực tập Backend | Địa điểm: Hà Nội }
+  ..
+  { <b>CV của tôi (2/5)</b> | . | [Tạo CV từ mẫu] | [Tải CV lên] }
+  {#
+    <b>Tên CV</b> | <b>Nguồn</b> | <b>Cập nhật</b> | .
+    CV_Java_2026.pdf (mặc định) | Mẫu | 01/12/2026 | [Xem] [Xoá]
+    CV_TiengAnh.pdf | Tải lên | 20/11/2026 | [Đặt mặc định] [Xoá]
+  }
+  { Chỉ nhận PDF, tối đa 5 MB. CV đang gắn với đơn chưa kết thúc thì không xoá được. }
+}
+@endsalt
