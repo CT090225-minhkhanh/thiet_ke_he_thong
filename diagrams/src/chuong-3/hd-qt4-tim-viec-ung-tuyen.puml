@@ -1,0 +1,58 @@
+@startuml hd-qt4-tim-viec-ung-tuyen
+!include ../_chung/style.iuml
+title QT4. Tìm việc, ứng tuyển và nhận kết quả (quy trình chính)
+|Ứng viên|
+start
+:Tìm việc theo từ khoá và bộ lọc;
+|Hệ thống|
+:Trả danh sách tin đang tuyển;
+|Ứng viên|
+:Xem chi tiết tin, bấm "Ứng tuyển";
+|Hệ thống|
+if (Đã có đơn còn hiệu lực? (BR1)) then (có)
+  :Hiển thị đơn cũ;
+  stop
+else (chưa)
+endif
+if (Ứng viên có CV?) then (chưa)
+  |Ứng viên|
+  :Tạo hoặc tải CV (QT1);
+else (có)
+endif
+|Ứng viên|
+:Chọn CV, viết thư giới thiệu,\ntích đồng ý chia sẻ hồ sơ;
+|Hệ thống|
+if (Tin còn Đang tuyển và còn hạn? (BR2)) then (không)
+  :Báo tin đã ngừng nhận hồ sơ;
+  stop
+else (có)
+  :Lưu đơn ở trạng thái Đã nộp,\nghi lịch sử trạng thái;
+  :Báo ứng viên và nhà tuyển dụng;
+endif
+|Nhà tuyển dụng|
+:Xem danh sách đơn, mở hồ sơ và CV;
+:Chuyển đơn sang Đang xem xét;
+|Hệ thống|
+:Ghi lịch sử, báo ứng viên;
+|Nhà tuyển dụng|
+if (Hồ sơ phù hợp?) then (có)
+  :Chuyển sang Mời phỏng vấn,\nnhập lịch phỏng vấn;
+  |Hệ thống|
+  :Báo ứng viên kèm lịch;
+  |Ứng viên|
+  :Tham gia phỏng vấn;
+  |Nhà tuyển dụng|
+  if (Kết quả phỏng vấn?) then (đạt)
+    :Chuyển sang Đạt;
+  else (không đạt)
+    :Chuyển sang Không đạt;
+  endif
+else (không)
+  :Chuyển sang Không đạt;
+endif
+|Hệ thống|
+:Ghi lịch sử, báo kết quả cho ứng viên;
+|Ứng viên|
+:Xem kết quả ở "Đơn ứng tuyển của tôi";
+stop
+@enduml

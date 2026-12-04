@@ -1,0 +1,50 @@
+@startuml hd-qt3-vong-doi-tin
+!include ../_chung/style.iuml
+title QT3. Đăng tin, duyệt tin, hiển thị và hết hạn
+|Nhà tuyển dụng|
+start
+:Tạo tin mới, nhập nội dung;
+if (Thao tác?) then (lưu nháp)
+  |Hệ thống|
+  :Lưu tin ở trạng thái Nháp;
+  stop
+else (gửi duyệt)
+  |Hệ thống|
+  :Kiểm tra trường bắt buộc,\nhạn nộp, lương (BR10);
+  if (Công ty Đã duyệt? (BR8)) then (không)
+    :Lưu Nháp, báo công ty chưa duyệt;
+    stop
+  else (có)
+    :Tin → Chờ duyệt;
+  endif
+endif
+|Cán bộ hỗ trợ việc làm|
+:Xem tin trong hàng chờ,\nđối chiếu danh sách kiểm tra;
+if (Đạt yêu cầu?) then (có)
+  |Hệ thống|
+  :Tin → Đang tuyển,\nhiển thị công khai (BR4);
+  :Báo nhà tuyển dụng;
+else (không)
+  |Cán bộ hỗ trợ việc làm|
+  :Nhập lý do từ chối;
+  |Hệ thống|
+  :Tin → Bị từ chối, báo kèm lý do;
+  |Nhà tuyển dụng|
+  :Sửa tin rồi gửi duyệt lại;
+  detach
+endif
+|Hệ thống|
+:Nhận đơn ứng tuyển (QT4);
+if (Sự kiện nào xảy ra trước?) then (nhà tuyển dụng đóng sớm)
+  |Nhà tuyển dụng|
+  :Chọn "Đóng tin", xác nhận;
+  |Hệ thống|
+  :Tin → Đã đóng;
+else (quá hạn nộp)
+  |Hệ thống|
+  :Tác vụ nền 00:00 hằng ngày\nphát hiện quá hạn nộp;
+  :Tin → Hết hạn;
+endif
+:Ngừng hiển thị trong kết quả tìm kiếm,\nkhông nhận đơn mới (BR2);
+stop
+@enduml
