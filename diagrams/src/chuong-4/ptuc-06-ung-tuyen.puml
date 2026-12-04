@@ -1,0 +1,43 @@
+@startuml ptuc-06-ung-tuyen
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha phân tích: UC06 Ứng tuyển
+autonumber
+actor "Ứng viên" as UV
+boundary "GiaoDienChiTietTin" as GDT
+boundary "FormUngTuyen" as FUT
+control "DieuKhienUngTuyen" as DK
+entity "TinTuyenDung" as TIN
+entity "DonUngTuyen" as DON
+entity "CV" as CV
+entity "LichSuTrangThaiDon" as LS
+control "DieuKhienThongBao" as DKTB
+
+UV -> GDT : chọn "Ứng tuyển"
+GDT -> DK : batDauUngTuyen(tin)
+DK -> DON : kiểm tra đơn còn hiệu lực (BR1)
+alt đã có đơn còn hiệu lực
+  DK --> GDT : đơn cũ
+  GDT --> UV : "Bạn đã ứng tuyển tin này"
+else chưa có
+  DK -> CV : lấy danh sách CV của ứng viên
+  alt không có CV
+    DK --> GDT : yêu cầu tạo CV (UC03.1 / UC03.2)
+  else có CV
+    DK --> FUT : danh sách CV, CV mặc định
+    FUT --> UV : hiển thị form ứng tuyển
+    UV -> FUT : chọn CV, nhập thư, tích đồng ý, "Nộp đơn"
+    FUT -> DK : nopDon(tin, cv, thu, dongY)
+    DK -> TIN : kiểm tra Đang tuyển và còn hạn (BR2)
+    alt tin đã ngừng nhận đơn
+      DK --> FUT : lỗi
+      FUT --> UV : "Tin đã ngừng nhận hồ sơ"
+    else hợp lệ
+      DK -> DON : tạo đơn (Đã nộp)
+      DK -> LS : ghi lịch sử (không có → Đã nộp)
+      DK -> DKTB : guiThongBao(nộp đơn, ứng viên + NTD)
+      DK --> FUT : mã đơn
+      FUT --> UV : trang xác nhận
+    end
+  end
+end
+@enduml

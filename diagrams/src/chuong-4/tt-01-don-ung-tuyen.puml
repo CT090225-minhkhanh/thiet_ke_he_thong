@@ -1,0 +1,23 @@
+@startuml tt-01-don-ung-tuyen
+!include ../_chung/style.iuml
+title Biểu đồ máy trạng thái: Đơn ứng tuyển
+[*] --> DaNop : Ứng viên nộp đơn (UC06)
+state "Đã nộp" as DaNop
+state "Đang xem xét" as DangXemXet
+state "Mời phỏng vấn" as MoiPV
+state "Đạt" as Dat
+state "Không đạt" as KhongDat
+state "Đã rút" as DaRut
+DaNop --> DangXemXet : NTD bắt đầu xem xét (UC10)
+DaNop --> KhongDat : NTD loại (UC10)
+DaNop --> DaRut : Ứng viên rút (UC07.1)
+DangXemXet --> MoiPV : NTD mời phỏng vấn\n/ tạo lịch phỏng vấn (UC10.1)
+DangXemXet --> KhongDat : NTD loại (UC10)
+DangXemXet --> DaRut : Ứng viên rút (UC07.1)
+MoiPV --> Dat : NTD báo đạt
+MoiPV --> KhongDat : NTD báo không đạt
+Dat --> [*]
+KhongDat --> [*]
+DaRut --> [*]
+note "Mọi chuyển đổi: ghi LichSuTrangThaiDon\nvà gửi thông báo (BR6, BR7)" as N
+@enduml

@@ -1,0 +1,46 @@
+@startuml ptuc-09-quan-ly-tin
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha phân tích: UC09 Quản lý tin tuyển dụng (tạo và gửi duyệt)
+autonumber
+actor "Nhà tuyển dụng" as NTD
+boundary "GiaoDienQuanLyTin" as GD
+boundary "FormTinTuyenDung" as FORM
+control "DieuKhienTinTuyenDung" as DK
+entity "NhaTuyenDung" as NT
+entity "CongTy" as CT
+entity "TinTuyenDung" as TIN
+entity "NganhNghe" as NN
+entity "KyNang" as KN
+
+NTD -> GD : mở "Tin tuyển dụng"
+GD -> DK : layDanhSachTin(congTy)
+DK -> TIN : lấy tin của công ty, đếm đơn
+DK --> GD : danh sách tin
+NTD -> GD : "Tạo tin mới"
+GD -> DK : moFormTaoTin()
+DK -> NN : lấy danh mục ngành nghề
+DK -> KN : lấy danh mục kỹ năng
+DK --> FORM : danh mục
+FORM --> NTD : hiển thị form
+NTD -> FORM : nhập nội dung, chọn hành động
+alt Lưu nháp
+  FORM -> DK : luuNhap(duLieu)
+  DK -> TIN : tạo tin (Nháp)
+  DK --> FORM : đã lưu
+else Gửi duyệt
+  FORM -> DK : guiDuyet(duLieu)
+  DK -> DK : kiểm tra trường bắt buộc, BR10
+  DK -> NT : lấy công ty của NTD
+  DK -> CT : kiểm tra Đã duyệt (BR8)
+  alt dữ liệu lỗi
+    DK --> FORM : danh sách lỗi
+  else công ty chưa duyệt
+    DK -> TIN : tạo tin (Nháp)
+    DK --> FORM : "Công ty chưa được duyệt, đã lưu nháp"
+  else hợp lệ
+    DK -> TIN : tạo tin (Chờ duyệt)
+    DK --> FORM : "Đã gửi duyệt"
+  end
+end
+FORM --> NTD : kết quả
+@enduml

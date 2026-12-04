@@ -1,0 +1,35 @@
+@startuml kt-01-phan-tang
+!include ../_chung/style.iuml
+title Kiến trúc phân tầng mức cao
+skinparam packageStyle rectangle
+package "Trình bày" <<layer>> as P {
+  [Giao diện Ứng viên / Khách]
+  [Giao diện Nhà tuyển dụng]
+  [Giao diện Cán bộ / Quản trị]
+  [Khung chat]
+}
+package "Nghiệp vụ" <<layer>> as B {
+  [Tài khoản & phân quyền]
+  [Hồ sơ ứng viên]
+  [Tuyển dụng]
+  [Ứng tuyển]
+  [Chatbot]
+  [Thông báo]
+  [Thống kê & quản trị]
+}
+package "Truy cập dữ liệu" <<layer>> as D {
+  [Kho lưu trữ (repository)]
+  [Kho tệp CV]
+}
+package "Dịch vụ ngoài" <<layer>> as X {
+  [Cổng Dịch vụ AI]
+  [Cổng Dịch vụ Email]
+}
+P ..> B
+B ..> D
+B ..> X
+note right of B
+  Phụ thuộc chỉ đi từ trên xuống.
+  Không có phụ thuộc vòng giữa các tầng.
+end note
+@enduml

@@ -1,0 +1,38 @@
+@startuml vopc-09-quan-ly-tin
+!include ../_chung/style.iuml
+title VOPC: UC09 Quản lý tin tuyển dụng
+hide circle
+skinparam classAttributeIconSize 0
+class GiaoDienQuanLyTin <<boundary>>
+class FormTinTuyenDung <<boundary>>
+class DieuKhienTinTuyenDung <<control>> {
+  // tạo, sửa, gửi duyệt, đóng, sao chép, xoá
+  // kiểm tra BR8, BR9, BR10
+}
+class NhaTuyenDung <<entity>> {
+  trang_thai_duyet
+}
+class CongTy <<entity>> {
+  trang_thai_duyet
+}
+class TinTuyenDung <<entity>> {
+  tieu_de
+  han_nop
+  luong_min
+  luong_max
+  trang_thai
+}
+class NganhNghe <<entity>>
+class KyNang <<entity>>
+GiaoDienQuanLyTin --> DieuKhienTinTuyenDung
+FormTinTuyenDung --> DieuKhienTinTuyenDung
+DieuKhienTinTuyenDung --> NhaTuyenDung
+DieuKhienTinTuyenDung --> CongTy
+DieuKhienTinTuyenDung --> TinTuyenDung
+DieuKhienTinTuyenDung --> NganhNghe
+DieuKhienTinTuyenDung --> KyNang
+CongTy "1" o-- "1..*" NhaTuyenDung
+CongTy "1" *-- "0..*" TinTuyenDung
+TinTuyenDung "0..*" -- "1" NganhNghe
+TinTuyenDung "0..*" -- "0..*" KyNang
+@enduml

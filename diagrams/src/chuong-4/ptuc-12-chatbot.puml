@@ -1,0 +1,48 @@
+@startuml ptuc-12-chatbot
+!include ../_chung/style.iuml
+title Biểu đồ tuần tự pha phân tích: UC12 Hỏi đáp với chatbot
+autonumber
+actor "Người dùng" as ND
+boundary "KhungChat" as KC
+control "DieuKhienHoiDap" as DK
+entity "PhienChat" as PC
+entity "TinNhan" as TN
+entity "TriThucChatbot" as TT
+boundary "GiaoTiepDichVuAI" as GAI
+actor "Dịch vụ AI" as AI
+control "DieuKhienTimKiem" as DKTK
+
+ND -> KC : mở khung chat
+KC -> DK : moPhien()
+DK -> PC : tạo hoặc lấy phiên
+DK --> KC : lời chào, câu gợi ý
+loop mỗi câu hỏi
+  ND -> KC : nhập câu hỏi
+  KC -> DK : hoi(phien, cauHoi)
+  DK -> TN : lưu câu hỏi
+  DK -> DK : lọc thông tin cá nhân
+  DK -> TT : tìm tối đa 3 mục liên quan
+  alt không có tri thức liên quan
+    DK -> TN : lưu trả lời mặc định, đánh dấu chưa trả lời được
+    DK --> KC : trả lời mặc định + liên hệ Cán bộ
+  else có tri thức
+    DK -> GAI : sinhTraLoi(loiNhac)
+    GAI -> AI : gửi lời nhắc (đã lọc)
+    alt quá 8 giây hoặc lỗi
+      GAI --> DK : lỗi
+      DK --> KC : "Chatbot đang bận", cho gửi lại
+    else có phản hồi
+      AI --> GAI : câu trả lời (+ bộ lọc)
+      GAI --> DK : câu trả lời
+      DK -> DK : kiểm tra câu trả lời
+      opt có bộ lọc tìm việc (UC12.1)
+        DK -> DKTK : demTin(boLoc đã đối chiếu danh mục)
+        DKTK --> DK : số tin khớp
+      end
+      DK -> TN : lưu câu trả lời, nguồn tri thức
+      DK --> KC : câu trả lời, nguồn, thẻ gợi ý
+    end
+  end
+  KC --> ND : hiển thị kèm nhãn "Trả lời tự động"
+end
+@enduml

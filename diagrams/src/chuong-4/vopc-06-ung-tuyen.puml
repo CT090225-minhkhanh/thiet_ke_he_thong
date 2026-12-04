@@ -1,0 +1,49 @@
+@startuml vopc-06-ung-tuyen
+!include ../_chung/style.iuml
+title VOPC: UC06 Ứng tuyển
+hide circle
+skinparam classAttributeIconSize 0
+class GiaoDienChiTietTin <<boundary>> {
+  // hiển thị tin, nút Ứng tuyển
+}
+class FormUngTuyen <<boundary>> {
+  // chọn CV, nhập thư, đồng ý
+}
+class DieuKhienUngTuyen <<control>> {
+  // điều phối nộp đơn, kiểm tra BR1, BR2
+}
+class DieuKhienThongBao <<control>> {
+  // tạo thông báo, xếp email
+}
+class TinTuyenDung <<entity>> {
+  trang_thai
+  han_nop
+  // cho biết còn nhận đơn không
+}
+class CV <<entity>> {
+  ten_cv
+  la_mac_dinh
+}
+class DonUngTuyen <<entity>> {
+  thu_gioi_thieu
+  dong_y_chia_se_luc
+  thoi_diem_nop
+  trang_thai
+  // biết đơn còn hiệu lực
+}
+class LichSuTrangThaiDon <<entity>> {
+  trang_thai_cu
+  trang_thai_moi
+  thoi_diem
+}
+GiaoDienChiTietTin --> DieuKhienUngTuyen
+FormUngTuyen --> DieuKhienUngTuyen
+DieuKhienUngTuyen --> TinTuyenDung
+DieuKhienUngTuyen --> CV
+DieuKhienUngTuyen --> DonUngTuyen
+DieuKhienUngTuyen --> LichSuTrangThaiDon
+DieuKhienUngTuyen --> DieuKhienThongBao
+DonUngTuyen "0..*" -- "1" TinTuyenDung
+DonUngTuyen "0..*" -- "1" CV
+DonUngTuyen "1" *-- "1..*" LichSuTrangThaiDon
+@enduml
