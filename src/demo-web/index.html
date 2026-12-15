@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cổng việc làm sinh viên – Bản demo Đề 28</title>
+  <meta name="description" content="Bản demo hệ thống tìm việc làm, đăng ký hồ sơ ứng tuyển có tích hợp chatbot AI (đồ án Phân tích thiết kế hệ thống, Đề 28).">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="thanh-demo"></div>
+  <header class="dau-trang" id="dau-trang"></header>
+  <main id="noi-dung" tabindex="-1"></main>
+  <div id="vung-chat"></div>
+  <div id="vung-hop-thoai"></div>
+  <div class="toast-vung" id="vung-toast" role="status" aria-live="polite"></div>
+
+  <!-- Script thường (không dùng ES module) để mở được trực tiếp bằng cách bấm đúp file index.html -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/trang.js"></script>
+  <script src="js/trang-quan-ly.js"></script>
+  <script>App.UI.khoiDong();</script>
+</body>
+</html>
