@@ -1,0 +1,9 @@
+{
+  "name": "cong-viec-lam-demo",
+  "private": true,
+  "description": "Bản demo Đề 28: hệ thống tìm việc làm, đăng ký hồ sơ ứng tuyển có tích hợp chatbot AI",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/nghiep-vu.test.js"
+  }
+}

@@ -11,7 +11,7 @@
 | `diagrams/drawio/` | Toàn bộ sơ đồ chương 3–5 dạng draw.io (`.drawio`), vẽ bằng hình khối gốc của draw.io nên bản lưu trong repo. Bản dùng chung để cả nhóm cùng sửa nằm trên [Google Drive](https://drive.google.com/drive/folders/1ubVB58ThtlWWYAFQPeNSHMiZBIMDdLvD); link dưới mỗi hình trong tài liệu mở thẳng bản Drive. File trong repo và ảnh PNG không tự cập nhật theo bản Drive |
 | `diagrams/figma/` | Ảnh xuất từ Figma: các màn hình nghiệp vụ và giao diện chatbot (link file Figma ở mục 5.8) |
 | `diagrams/png/` | Ảnh xuất từ các file draw.io, dùng để chèn vào tài liệu |
-| `src/` | Mã nguồn demo (làm sau, không bắt buộc) |
+| `src/demo-web/` | Bản demo web chạy ngay trên trình duyệt (bấm đúp `index.html`), đủ 5 vai trò và chatbot; xem [README bản demo](src/demo-web/README.md) |
 
 ## Phân công
 
