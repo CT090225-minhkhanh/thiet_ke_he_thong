@@ -17,3 +17,6 @@ __pycache__/
 target/
 dist/
 build/
+
+# CSDL cục bộ của bản demo (PGlite)
+src/demo-web/may-chu/du-lieu/

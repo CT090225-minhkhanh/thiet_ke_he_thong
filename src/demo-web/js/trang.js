@@ -137,7 +137,7 @@
 
   // ===================== Trang công ty (công khai) =====================
   trang(/^\/cong-ty$/, function () {
-    var ds = ht.kho.loc('CongTy', function (c) { return c.trang_thai_duyet === 'DA_DUYET'; });
+    var ds = ht.TuyenDung.dsCongTy();
     return '<h1>Doanh nghiệp</h1><p class="mo">Các doanh nghiệp đã được Trung tâm hỗ trợ sinh viên duyệt.</p><div class="luoi luoi-2" style="margin-top:16px">' + ds.map(function (c) {
       var n = ht.TuyenDung.timKiem({}).ds.filter(function (t) { return t.cong_ty_id === c.id; }).length;
       return '<div class="the"><h3><a href="#/cong-ty/' + c.id + '">' + h(c.ten) + '</a></h3><p class="mo nho">' + h(c.linh_vuc) + ' · ' + h(c.dia_chi) + '</p><p class="nho">' + h(c.gioi_thieu) + '</p><span class="nhan chinh">' + n + ' tin đang tuyển</span></div>';

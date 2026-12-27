@@ -1,7 +1,7 @@
 /*
  * Tầng truy cập dữ liệu (mẫu Repository, mục 5.3).
- * Bản thật: PostgreSQL + Prisma. Bản demo: toàn bộ "CSDL" là một đối tượng JSON lưu trong localStorage
- * của trình duyệt (hoặc trong bộ nhớ khi chạy test bằng Node). Giao dịch được mô phỏng bằng chụp và khôi phục.
+ * Khi chạy bằng npm start, dữ liệu nằm trong PostgreSQL và lớp này được thay bằng may-chu/kho-pg.js.
+ * Khi mở index.html trực tiếp, "CSDL" là một đối tượng JSON lưu trong localStorage (hoặc trong bộ nhớ khi chạy test). Giao dịch được mô phỏng bằng chụp và khôi phục.
  */
 (function (root) {
   var App = (root.App = root.App || {});

@@ -42,7 +42,9 @@
       { id: 'tk-ntd2', email: 'tuyendung@minhan.demo', ho_ten: 'Đỗ Quang Huy', vai_tro: 'NHA_TUYEN_DUNG' },
       { id: 'tk-ntd3', email: 'hr@huongduong.demo', ho_ten: 'Vũ Thị Lan', vai_tro: 'NHA_TUYEN_DUNG' },
       { id: 'tk-cb1', email: 'canbo@hocvien.demo', ho_ten: 'Ngô Thị Mai', vai_tro: 'CAN_BO' },
-      { id: 'tk-qtv1', email: 'admin@hocvien.demo', ho_ten: 'Bùi Văn Nam', vai_tro: 'QUAN_TRI' }
+      { id: 'tk-qtv1', email: 'admin@hocvien.demo', ho_ten: 'Bùi Văn Nam', vai_tro: 'QUAN_TRI' },
+      { id: 'tk-ntd4', email: 'hr@thinhphat.demo', ho_ten: 'Đặng Minh Khoa', vai_tro: 'NHA_TUYEN_DUNG' },
+      { id: 'tk-ntd5', email: 'hr@bienxanh.demo', ho_ten: 'Lý Thanh Tâm', vai_tro: 'NHA_TUYEN_DUNG' }
     ].map(function (t, i) {
       return Object.assign(t, { mat_khau_bam: mk, trang_thai: 'HOAT_DONG', so_lan_sai: 0, khoa_den: null,
         tao_luc: d(i < 4 ? -25 + i * 4 : -60 + i), dang_nhap_cuoi: null });
@@ -83,7 +85,9 @@
     var NhaTuyenDung = [
       { tai_khoan_id: 'tk-ntd1', cong_ty_id: 'ct-1', ho_ten: 'Hoàng Thu Hà', chuc_vu: 'Trưởng nhóm tuyển dụng', sdt: '0241111111', trang_thai_duyet: 'DA_DUYET' },
       { tai_khoan_id: 'tk-ntd2', cong_ty_id: 'ct-2', ho_ten: 'Đỗ Quang Huy', chuc_vu: 'HR', sdt: '0242222222', trang_thai_duyet: 'DA_DUYET' },
-      { tai_khoan_id: 'tk-ntd3', cong_ty_id: 'ct-3', ho_ten: 'Vũ Thị Lan', chuc_vu: 'Giám đốc', sdt: '0283333333', trang_thai_duyet: 'CHO_DUYET' }
+      { tai_khoan_id: 'tk-ntd3', cong_ty_id: 'ct-3', ho_ten: 'Vũ Thị Lan', chuc_vu: 'Giám đốc', sdt: '0283333333', trang_thai_duyet: 'CHO_DUYET' },
+      { tai_khoan_id: 'tk-ntd4', cong_ty_id: 'ct-4', ho_ten: 'Đặng Minh Khoa', chuc_vu: 'Chuyên viên nhân sự', sdt: '0244444444', trang_thai_duyet: 'DA_DUYET' },
+      { tai_khoan_id: 'tk-ntd5', cong_ty_id: 'ct-5', ho_ten: 'Lý Thanh Tâm', chuc_vu: 'Trưởng phòng nhân sự', sdt: '0236555555', trang_thai_duyet: 'DA_DUYET' }
     ];
 
     var CanBo = [{ tai_khoan_id: 'tk-cb1', ho_ten: 'Ngô Thị Mai', don_vi: 'Trung tâm hỗ trợ sinh viên' }];
@@ -95,6 +99,7 @@
         quyen_loi: 'Hỗ trợ ' + (lmin ? lmin + '–' + lmax + ' triệu/tháng' : 'theo thoả thuận') + ', có người hướng dẫn, cơ hội lên nhân viên chính thức.',
         dia_diem: dia_diem, hinh_thuc: hinh_thuc, cap_bac: cap_bac, luong_min: lmin, luong_max: lmax, so_luong: 3,
         han_nop: ngay(han), trang_thai: trang_thai, ly_do: null, ngay_duyet: trang_thai === 'DANG_TUYEN' ? d(tao + 1) : null,
+        nguoi_tao: ct.replace('ct-', 'tk-ntd'), nguoi_duyet: trang_thai === 'DANG_TUYEN' ? 'tk-cb1' : null,
         tao_luc: d(tao), lich_su: [] }, extra || {});
     }
     var TinTuyenDung = [
