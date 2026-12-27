@@ -90,7 +90,7 @@
     var KHOA_CHAT = 'congvieclam-demo-chat';
     var email = new CongEmailMoPhong(kho);
     var ai = new CongAIMoPhong(kho, tuyChon);
-    var nhatKyLoiNhac = []; // NF6: xem lại lời nhắc đã gửi AI để kiểm tra không có dữ liệu cá nhân
+    var nhatKyLoiNhac = tuyChon.nhatKyLoiNhac || []; // NF6: xem lại lời nhắc đã gửi AI để kiểm tra không có dữ liệu cá nhân
 
     function now() { return Date.now(); }
     function id(tienTo) { return kho.taoId(tienTo); }
@@ -124,9 +124,9 @@
     var ThongBao = {
       gui: function (nguoiNhan, tieuDe, noiDung, lienKet) {
         nguoiNhan.forEach(function (tkId) {
-          kho.them('ThongBao', { id: id('tb'), nguoi_nhan: tkId, tieu_de: tieuDe, noi_dung: noiDung, lien_ket: lienKet || '', da_doc: false, luc: now() });
+          var tb = kho.them('ThongBao', { id: id('tb'), nguoi_nhan: tkId, tieu_de: tieuDe, noi_dung: noiDung, lien_ket: lienKet || '', da_doc: false, luc: now() });
           var tk = kho.theoId('TaiKhoan', tkId);
-          if (tk) kho.them('HangDoiEmail', { id: id('em'), den: tk.email, tieu_de: '[Cổng việc làm] ' + tieuDe, noi_dung: noiDung, lien_ket: lienKet || '', da_gui: false, luc: now() });
+          if (tk) kho.them('HangDoiEmail', { id: id('em'), thong_bao_id: tb.id, den: tk.email, tieu_de: '[Cổng việc làm] ' + tieuDe, noi_dung: noiDung, lien_ket: lienKet || '', da_gui: false, luc: now() });
         });
       },
       cuaToi: function () {
@@ -194,7 +194,7 @@
             trang_thai: 'CHUA_XAC_THUC', so_lan_sai: 0, khoa_den: null, tao_luc: now(), dang_nhap_cuoi: null });
           if (loai === 'UNG_VIEN') {
             kho.them('UngVien', { tai_khoan_id: tk.id, ho_ten: tk.ho_ten, ma_sv: dl.ma_sv || '', nganh_hoc: '', nam_tot_nghiep: null, sdt: '',
-              gioi_thieu: '', hoc_van: '', kinh_nghiem: '', ky_nang: [], vi_tri_mong_muon: '', dia_diem_mong_muon: '', cap_nhat: now() });
+              gioi_thieu: '', hoc_van: '', kinh_nghiem: '', ky_nang: [], vi_tri_mong_muon: '', dia_diem_mong_muon: '', dong_y_luc: now(), cap_nhat: now() });
           } else {
             if (!dl.ten_cong_ty || !dl.ma_so_thue) loi('Nhà tuyển dụng cần nhập tên công ty và mã số thuế.');
             if (!/^\d{10}(\d{3})?$/.test(dl.ma_so_thue)) loi('Mã số thuế gồm 10 hoặc 13 chữ số.');
@@ -313,7 +313,7 @@
       },
       nhatKy: function () {
         yeuCau('QUAN_TRI', 'CAN_BO');
-        return kho.tatCa('NhatKy').slice().sort(function (a, b) { return b.luc - a.luc; });
+        return kho.tatCa('NhatKy').slice().sort(function (a, b) { return b.luc - a.luc; }).map(function (n) { return Object.assign({}, n, { ten_nguoi: tenNguoi(n.ai) }); });
       }
     };
 
@@ -507,6 +507,7 @@
         return kho.loc('TinDaLuu', function (s) { return s.ung_vien_id === tk.id; }).sort(function (a, b) { return b.luc - a.luc; })
           .map(function (s) { var t = kho.theoId('TinTuyenDung', s.tin_id); return t ? Object.assign(kemCongTy(t), { con_hien_thi: congKhai(t) }) : null; }).filter(Boolean);
       },
+      dsCongTy: function () { return kho.loc('CongTy', function (c) { return c.trang_thai_duyet === 'DA_DUYET'; }); },
       congTy: function (ctId) { return kho.theoId('CongTy', ctId); },
 
       // UC08 Quản lý hồ sơ công ty
@@ -564,9 +565,12 @@
             return t;
           }
           if (['NHAP', 'BI_TU_CHOI'].indexOf(t.trang_thai) < 0) loi('Tin ở trạng thái ' + NHAN.trangThaiTin[t.trang_thai] + ' không sửa được.');
-          var moi = Object.assign({}, t, dl);
-          kiemTraNoiDungTin(moi);
-          Object.assign(t, dl);
+          // Chỉ nhận các trường nội dung: trạng thái, công ty, ngày duyệt không sửa được qua đường này
+          var sua = {};
+          ['tieu_de', 'nganh', 'ky_nang', 'mo_ta', 'yeu_cau', 'quyen_loi', 'dia_diem', 'hinh_thuc', 'cap_bac', 'luong_min', 'luong_max', 'so_luong', 'han_nop']
+            .forEach(function (k) { if (dl[k] !== undefined) sua[k] = dl[k]; });
+          kiemTraNoiDungTin(Object.assign({}, t, sua));
+          Object.assign(t, sua);
           return t;
         });
       },

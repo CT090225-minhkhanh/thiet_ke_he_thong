@@ -330,7 +330,7 @@
   trang(/^\/nhat-ky$/, function () {
     var ds = ht.QuanTri.nhatKy();
     return '<h1>Nhật ký thao tác</h1><p class="mo">Ghi lại mọi thay đổi trạng thái đơn, duyệt/từ chối/khoá, thay đổi tài khoản: ai, làm gì, lúc nào (NF7).</p><div class="the cuon-ngang" style="margin-top:14px"><table class="bang"><thead><tr><th>Thời điểm</th><th>Người thực hiện</th><th>Hành động</th><th>Chi tiết</th></tr></thead><tbody>' +
-      ds.map(function (n) { return '<tr><td class="nho">' + UI.ngayGio(n.luc) + '</td><td>' + h(ht.tenNguoi(n.ai)) + '</td><td><code class="nho">' + h(n.hanh_dong) + '</code></td><td class="nho">' + h(n.chi_tiet) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      ds.map(function (n) { return '<tr><td class="nho">' + UI.ngayGio(n.luc) + '</td><td>' + h(n.ten_nguoi) + '</td><td><code class="nho">' + h(n.hanh_dong) + '</code></td><td class="nho">' + h(n.chi_tiet) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   });
 
   // ===================== Hướng dẫn demo =====================
@@ -353,7 +353,7 @@
     ['UC16', 'Gửi thông báo (trong hệ thống + email)', 'Hệ thống', '#/hop-thu']
   ];
   trang(/^\/gioi-thieu$/, function () {
-    return '<h1>Hướng dẫn demo</h1><p class="mo">Bản demo minh hoạ các ca sử dụng ở Chương 3 của tài liệu Đề 28. Toàn bộ dữ liệu là giả lập và lưu trong trình duyệt; bấm "Đặt lại dữ liệu" để làm lại từ đầu.</p>' +
+    return '<h1>Hướng dẫn demo</h1><p class="mo">Bản demo minh hoạ các ca sử dụng ở Chương 3 của tài liệu Đề 28. Toàn bộ dữ liệu là giả lập, lưu trong ' + (ht.csdl ? 'PostgreSQL trên máy này' : 'trình duyệt') + '; bấm "Đặt lại dữ liệu" để làm lại từ đầu.</p>' +
       '<div class="luoi luoi-2" style="margin-top:16px"><div class="the"><h2>Kịch bản trình diễn gợi ý (khoảng 10 phút)</h2><ol class="cot" style="padding-left:18px;gap:6px">' +
       '<li><b>Khách</b> tìm "frontend", lọc Thực tập, mở tin. Mở <b>Hỏi trợ lý</b>, bấm "Tìm thực tập Frontend": xem câu trả lời có nguồn và thẻ gợi ý tin (UC12, UC12.1).</li>' +
       '<li>Hỏi kèm số điện thoại để thấy hệ thống tự ẩn trước khi gửi AI; mở "Lời nhắc gửi AI" để chứng minh (NF6). Hỏi "Xếp hạng ứng viên giúp tôi" để thấy chatbot từ chối (NF8).</li>' +
@@ -366,7 +366,9 @@
       UI.taiKhoanDemo.slice(1).map(function (x) { return '<tr><td>' + h(x[1]) + '</td><td><code>' + h(x[0]) + '</code></td></tr>'; }).join('') + '</table></div></div>' +
       '<div class="the" style="margin-top:16px"><h2>Ca sử dụng có trong demo</h2><div class="cuon-ngang"><table class="bang"><thead><tr><th>Mã</th><th>Chức năng</th><th>Tác nhân</th><th></th></tr></thead><tbody>' +
       BANG_UC.map(function (u) { return '<tr><td><b>' + h(u[0]) + '</b></td><td>' + h(u[1]) + '</td><td class="nho">' + h(u[2]) + '</td><td><a href="' + u[3] + '">Mở →</a></td></tr>'; }).join('') + '</tbody></table></div></div>' +
-      '<div class="the" style="margin-top:16px"><h2>Phần mô phỏng</h2><ul><li>Không có máy chủ và CSDL thật: dữ liệu lưu trong localStorage của trình duyệt theo đúng tên bảng ở mục 5.7.</li>' +
+      '<div class="the" style="margin-top:16px"><h2>Phần mô phỏng</h2><ul>' +
+      (ht.csdl ? '<li>CSDL là PostgreSQL thật, chạy trên máy này, theo lược đồ ở mục 5.7 (<a href="csdl" target="_blank">xem các bảng</a>). Máy chủ là Node.js gọn thay cho NestJS + Prisma.</li>'
+        : '<li>Đang chạy không có máy chủ: dữ liệu lưu trong localStorage của trình duyệt. Muốn dùng PostgreSQL thì chạy <code>npm start</code>, xem README.</li>') +
       '<li>Dịch vụ AI là bộ mô phỏng: câu trả lời ghép từ các mục tri thức truy xuất được, không gọi mô hình ngôn ngữ thật. Luồng lọc dữ liệu cá nhân, thời gian chờ 8 giây, kiểm tra câu trả lời vẫn chạy như thiết kế.</li>' +
       '<li>Dịch vụ Email là hộp thư mô phỏng. Mật khẩu được băm bằng hàm đơn giản thay cho bcrypt. Tệp CV và logo chỉ lưu tên và dung lượng.</li></ul></div>';
   });

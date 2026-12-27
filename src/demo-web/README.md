@@ -6,15 +6,30 @@ Bản demo trình diễn các ca sử dụng ở [Chương 3](../../docs/chuong-
 
 ## Cách chạy
 
-Không cần cài đặt gì, không cần mạng.
+### Cách 1: có CSDL PostgreSQL trên máy (nên dùng khi báo cáo)
 
-- **Cách 1:** bấm đúp `index.html` để mở bằng trình duyệt (Chrome, Edge, Firefox).
-- **Cách 2:** chạy máy chủ tĩnh rồi mở `http://localhost:8080`:
+Cần [Node.js](https://nodejs.org) 20 trở lên. Không phải cài PostgreSQL: demo dùng [PGlite](https://pglite.dev), tức PostgreSQL đóng gói sẵn trong thư viện npm.
+
+- **Windows:** bấm đúp `chay-demo.bat`. Lần đầu cần mạng để tải thư viện, các lần sau thì không.
+- **Hoặc dùng dòng lệnh:**
   ```bash
   cd src/demo-web
-  python3 -m http.server 8080     # hoặc: npx serve .
+  npm install        # chỉ lần đầu
+  npm start          # rồi mở http://localhost:8080
   ```
-- **Đưa lên mạng:** thư mục này là trang tĩnh, có thể bật GitHub Pages (Settings → Pages, chọn nhánh `main`, thư mục gốc) rồi mở `…/src/demo-web/`.
+
+Dữ liệu nằm trong `may-chu/du-lieu/`, tắt máy mở lại vẫn còn. Mở <http://localhost:8080/csdl> (hoặc bấm **Xem CSDL** trên thanh demo) để xem trực tiếp các bảng. Muốn làm lại từ đầu thì bấm **Đặt lại dữ liệu**, hoặc tắt máy chủ rồi xoá thư mục `may-chu/du-lieu`.
+
+**Dùng PostgreSQL cài riêng (tuỳ chọn, để xem bằng pgAdmin):** tạo một CSDL rỗng rồi đặt biến `DATABASE_URL` trước khi chạy. Bảng và dữ liệu mẫu được tạo tự động.
+```powershell
+$env:DATABASE_URL = "postgres://postgres:MAT_KHAU@localhost:5432/viec_lam"; npm start
+```
+
+### Cách 2: không cài gì
+
+Bấm đúp `index.html`. Demo chạy ngay trong trình duyệt, dữ liệu lưu bằng `localStorage`, không có CSDL.
+
+- **Đưa lên mạng:** thư mục này chạy được như trang tĩnh (theo cách 2), có thể bật GitHub Pages (Settings → Pages, chọn nhánh `main`, thư mục gốc) rồi mở `…/src/demo-web/`.
 
 Trên trang có **thanh demo** màu tối: đăng nhập nhanh theo vai trò, đổi trạng thái Dịch vụ AI (Bình thường / Chậm / Lỗi), mở hộp thư email mô phỏng, xem lời nhắc gửi AI, đặt lại dữ liệu. Trang **Hướng dẫn demo** (`#/gioi-thieu`) có kịch bản trình diễn khoảng 10 phút và bảng UC → màn hình.
 
@@ -65,14 +80,33 @@ Các quy tắc nghiệp vụ **BR1–BR14** và yêu cầu phi chức năng ki�
 
 | Thành phần | Thiết kế (Chương 5) | Bản demo |
 |---|---|---|
-| Máy chủ, CSDL | NestJS + PostgreSQL + Prisma | Không có máy chủ. Dữ liệu là một đối tượng JSON trong `localStorage`, tên bảng và cột theo mục 5.7; giao dịch mô phỏng bằng chụp và khôi phục |
+| CSDL | PostgreSQL | **Cách 1: PostgreSQL thật**, lược đồ đúng Hình 5.15 (xem bên dưới). Cách 2: đối tượng JSON trong `localStorage` |
+| Máy chủ, truy cập dữ liệu | NestJS + Prisma | Máy chủ Node.js gọn. Mỗi yêu cầu nạp dữ liệu vào bộ nhớ, chạy nghiệp vụ rồi ghi phần thay đổi trong một giao dịch; chỉ hợp với dữ liệu nhỏ |
+| Tìm kiếm | Full-text trên cột `tim_kiem` | Cột, trigger và chỉ mục GIN có thật trong CSDL, nhưng trang tìm việc vẫn lọc bằng JavaScript để hai cách chạy cho cùng kết quả |
 | Dịch vụ AI | API mô hình ngôn ngữ, RAG | **Không gọi AI thật.** Câu trả lời được ghép từ tối đa 3 mục tri thức truy xuất được. Các bước lọc dữ liệu cá nhân, ghép lời nhắc, thời gian chờ 8 giây, kiểm tra câu trả lời, ghi câu hỏi chưa trả lời được vẫn chạy như thiết kế |
 | Dịch vụ Email | SMTP qua hàng đợi | Hộp thư mô phỏng (`#/hop-thu`), tác vụ nền đánh dấu "Đã gửi" mỗi 3 giây |
 | Băm mật khẩu | bcrypt cost 12 | Hàm băm đơn giản, chỉ để CSDL không lưu mật khẩu rõ |
 | Tệp CV, logo | Lưu tệp trên volume | Chỉ lưu tên và dung lượng tệp; "Xem CV" hiện bản xem trước dựng từ hồ sơ |
-| Phân quyền | JWT + Guard | Phiên lưu trong trình duyệt; mọi hàm nghiệp vụ vẫn kiểm tra vai trò (RBAC) và quyền sở hữu dữ liệu |
+| Phân quyền | JWT + Guard | Cách 1: phiên trên máy chủ, nhận biết bằng cookie. Cách 2: phiên lưu trong trình duyệt. Mọi hàm nghiệp vụ vẫn kiểm tra vai trò (RBAC) và quyền sở hữu dữ liệu |
 
 Toàn bộ dữ liệu là giả lập, không có thông tin thật của sinh viên hay doanh nghiệp.
+
+## Cơ sở dữ liệu
+
+`may-chu/01-luoc-do.sql` tạo đủ 23 bảng của ERD ([mục 5.7](../../docs/chuong-5-thiet-ke/5.7-thiet-ke-csdl.md)), giữ nguyên tên bảng, tên cột, kiểu, khoá và các ràng buộc ở mục 5.7 b). Bài kiểm thử đầu tiên trong `tests/csdl.test.js` đọc thẳng tệp draw.io và so với CSDL, nên sửa một bên mà quên bên kia thì test báo lỗi.
+
+Giao diện demo cần thêm 9 cột mà ERD chưa vẽ, để riêng trong `may-chu/02-cot-bo-sung.sql`:
+
+| Bảng | Cột thêm | Dùng cho |
+|---|---|---|
+| `TaiKhoan` | `ho_ten`, `ma_xac_thuc`, `dang_nhap_cuoi` | Tên Quản trị viên, liên kết kích hoạt (UC01.1), màn hình tài khoản (UC15) |
+| `CongTy` | `gioi_thieu` | Hồ sơ công ty (UC08) |
+| `TinTuyenDung` | `ngay_tao`, `lich_su` | Thống kê tin mới (UC14), lịch sử gửi duyệt (UC11) |
+| `DonUngTuyen` | `da_xem` | Nhãn đơn mới (UC10) |
+| `HangDoiEmail` | `ngay_tao` | Thời điểm trong hộp thư (UC16) |
+| `TinNhan` | `hien_thi` | Loại câu trả lời, nhãn đã ẩn thông tin cá nhân (UC12) |
+
+Lưu ý: khoá ngoại `DonUngTuyen.cv_id` (ON DELETE RESTRICT) chặt hơn BR11: CV đã từng nộp thì không xoá được, kể cả khi đơn đã kết thúc.
 
 ## Cấu trúc mã nguồn (theo kiến trúc phân tầng ở mục 4.1)
 
@@ -81,14 +115,19 @@ Toàn bộ dữ liệu là giả lập, không có thông tin thật của sinh 
 | `index.html`, `css/style.css` | Trình bày | Khung trang, quy ước giao diện mục 5.8 |
 | `js/ui.js` | Trình bày | Định tuyến, menu theo vai trò, hộp thoại, khung chat |
 | `js/trang.js`, `js/trang-quan-ly.js` | Trình bày | Các màn hình, mỗi khối ghi mã UC |
+| `js/ket-noi.js` | Trình bày | Chọn gọi máy chủ hay chạy tại chỗ |
 | `js/services.js` | Nghiệp vụ + dịch vụ ngoài | 7 hệ thống con (mục 5.1), BR1–BR14, cổng AI và Email mô phỏng (mẫu Adapter) |
-| `js/store.js` | Truy cập dữ liệu | Kho lưu trữ (mẫu Repository), giao dịch |
+| `js/store.js` | Truy cập dữ liệu | Kho lưu trữ (mẫu Repository) trên `localStorage` |
+| `may-chu/may-chu.js` | Máy chủ | Phục vụ trang và API, phiên đăng nhập, tác vụ nền gửi email |
+| `may-chu/kho-pg.js`, `anh-xa.js`, `csdl.js` | Truy cập dữ liệu | Repository trên PostgreSQL, ánh xạ đối tượng ↔ bảng, kết nối |
+| `may-chu/01-luoc-do.sql`, `02-cot-bo-sung.sql` | CSDL | Lược đồ theo ERD và cột bổ sung |
 | `js/data.js` | Dữ liệu mẫu | Tài khoản, công ty, 18 tin, đơn, tri thức chatbot |
-| `tests/nghiep-vu.test.js` | Kiểm thử | 16 bài kiểm thử quy tắc nghiệp vụ |
+| `tests/` | Kiểm thử | 16 bài về quy tắc nghiệp vụ, 11 bài về CSDL |
 
 ## Kiểm thử
 
 ```bash
 cd src/demo-web
-node --test tests/nghiep-vu.test.js     # Node 18 trở lên, không cần cài gói
+npm install      # chỉ lần đầu
+npm test
 ```

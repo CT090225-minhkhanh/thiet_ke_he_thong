@@ -4,7 +4,7 @@
  */
 (function (root) {
   var App = root.App;
-  var ht = App.taoHeThong(new App.KhoDuLieu());
+  var ht = App.ketNoi();
   var N = ht.nhan;
 
   var UI = (App.UI = { ht: ht, trang: [], hanhDong: {}, form: {}, thayDoi: {} });
@@ -113,6 +113,7 @@
       '<label>Dịch vụ AI: <select data-change="che-do-ai">' + UI.tuyChon([['BINH_THUONG', 'Bình thường'], ['CHAM', 'Chậm (> 8 giây)'], ['LOI', 'Lỗi']], ht.MoPhong.cheDoAI()) + '</select></label>' +
       '<a href="#/hop-thu">Hộp thư email (' + chuaGui + ')</a>' +
       '<a href="#/loi-nhac-ai">Lời nhắc gửi AI</a>' +
+      (ht.csdl ? '<a href="csdl" target="_blank">Xem CSDL</a>' : '') +
       '<a href="#/gioi-thieu">Hướng dẫn demo</a>' +
       '<button data-act="dat-lai">Đặt lại dữ liệu</button></div>';
   };
@@ -298,7 +299,8 @@
     });
     window.addEventListener('hashchange', function () { UI.dongHopThoai(); UI.ve(); window.scrollTo(0, 0); });
     // Tác vụ nền gửi email (UC16 bước 5–6). Bản thật chạy mỗi 30 giây; demo chạy mỗi 3 giây.
-    setInterval(function () { if (ht.ThongBao.xuLyHangDoiEmail()) UI.veThanhDemo(); }, 3000);
+    // Khi có máy chủ thì máy chủ tự chạy tác vụ này.
+    if (!ht.csdl) setInterval(function () { if (ht.ThongBao.xuLyHangDoiEmail()) UI.veThanhDemo(); }, 3000);
     UI.ve();
   };
 })(window);
